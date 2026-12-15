@@ -1,0 +1,55 @@
+name: BASARA Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop/last-hope]
+    paths: ['.github/workflows/basara.yml', 'src/**', 'src-tauri/**', 'play/**', 'tests/**']
+permissions:
+  contents: read
+concurrency:
+  group: basara-win-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: node tests/hope.mjs
+      - run: node tests/campaign.mjs
+      - run: npx tauri build --bundles nsis
+      - name: Package x64
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p out portable
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe out/BASARA-setup-x64.exe
+          cp src-tauri/target/release/bunker-busters.exe portable/BASARA.exe
+          cp LICENSE public/licenses.txt portable/
+          cp LICENSE public/licenses.txt out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BASARA-Windows-x64
+          path: out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BASARA-portable-x64
+          path: portable/
+      - name: Launch and verify title
+        shell: pwsh
+        run: |
+          $env:BB_SMOKE = "$env:RUNNER_TEMP\report.json"
+          $env:BB_SMOKE_TIMEOUT = '600'
+          $app = Start-Process ./portable/BASARA.exe -PassThru
+          if (!$app.WaitForExit(720000)) { throw 'Title timeout' }
+          $report = Get-Content $env:BB_SMOKE -Raw | ConvertFrom-Json
+          if (!$report.ok -or $app.ExitCode -ne 0) { throw 'Smoke test failed' }
