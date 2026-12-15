@@ -1,3 +1,11 @@
+# BASARA · The Last Hope
+
+[Unduh build uji Windows](https://github.com/kerja9410-tech/basara/actions/runs/49674146686) · [Panduan bermain dan Live](BASARA.md) · [Bukti tes](docs/qa/README.md) · [Status dan batas pengujian](DEVELOPMENT_STATUS.md)
+
+Cabang ini berisi adaptasi cerita Leo dari prolog hingga delapan bab dan ending. Buka /play/ untuk versi game. Situs promosi dan dokumentasi sumber awal di bawah masih merujuk ke Bunker Busters.
+
+---
+
 # Bunker Busters
 
 **They built bunkers. You brought lockpicks.**

@@ -33,7 +33,7 @@ PASS  [II] mid-heist: the hangar still open
 PASS  [II] SPLICE: the airlock, cameras and lasers
 PASS  [II] the Cistern Room picked open
 PASS  [II] busted
-    [3.0 min] radio: 1 pages; first: Mara Voss: Susuri sisi utara dataran garam. Matikan kamera The Panopticon sebelum mencari 
+    [3.0 min] radio: 1 pages; first: Mara Voss: Susuri sisi utara dataran garam. Matikan kamera The Panopticon sebelum mencari
 PASS  [II] the camp radio plays the debrief (act2.debriefed)
     [3.0 min] reload (after the Act II debrief): 61 flags, 4 KB, at -153.8, 1.8, 143.4
 PASS  [II] after the reload (after the Act II debrief): back where it was saved
@@ -161,7 +161,7 @@ PASS  [VII] shut: the master key turned
 PASS  [VII] busted
     [5.6 min] radio: 1 pages; first: Mara Voss: Kami menangkap sinyal dari bawah kamp. Hubungi aku sekali lagi untuk membuka ko
 PASS  [VII] the camp radio plays the debrief (act7.debriefed)
-    [5.6 min] radio: 4 pages; first: Mara Voss: Hollis walked out to the Cut this morning. He says the seep is running, and he 
+    [5.6 min] radio: 4 pages; first: Mara Voss: Hollis walked out to the Cut this morning. He says the seep is running, and he
 PASS  [VII] the camp radio plays the debrief (zero.known)
 PASS  [VII] a night at the fire: the next day
     [5.8 min] reload (after the Act VII debrief and Mara's call): 223 flags, 11 KB, at -153.8, 1.8, 143.4
