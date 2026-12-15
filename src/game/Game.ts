@@ -1193,7 +1193,20 @@ export class Game {
             const chapter=current(k=>s.has(k));
             if(radioDue && !await this.recoverEvidence(chapter)) return;
             const call = campRadio({ has: (f) => s.has(f), archetype: s.archetype });
-            await this.ui.pages(call.pages, 'Back to the fire');
+            await this.ui.pages(call.pages, 'Kembali ke kamp');
+            if(call.flags.includes('act6.debriefed')) await this.ui.pages([
+              {speaker:'Lily',text:'Kau sudah membawaku pulang. Jangan kembali ke sana hanya untuk membalas dendam.'},
+              {speaker:'Leo',text:'Tadi kulihat anak kecil menjilat tutup jeriken kosong. Aku ingin menyelesaikan pekerjaan Ayah supaya kita semua bisa bertahan.'}
+            ],'Cari pusat energi');
+            if(call.flags.includes('act8.debriefed')){
+              this.atmo.hour=6.2;
+              this.lastHour=6.2;
+              await this.ui.pages([
+                {speaker:'Lily',text:'Ayahmu pasti bangga melihatmu.'},
+                {speaker:'Leo',text:'Aku cuma ingin kita punya masa depan, Bu.'},
+                {speaker:'Last Chance · Fajar',text:'Di sisi timur, matahari menyentuh atap pompa. Lily mengulurkan cangkir pertama kepada anak di ujung antrean. Untuk pertama kalinya, tak ada yang menanyakan harga.'}
+              ],'Kredit');
+            }
             for (const f of call.flags) s.set(f);
             if(call.flags.length) { this.story?.sync(); this.save(true); }
             // the last debrief: the end of the story (the valley stays open)
@@ -1278,7 +1291,7 @@ export class Game {
     }
     await this.ui.pages(scene(i),'Simpan bukti');
     if(i===0) s.addItem('medkit',1);
-    if(i===7) this.atmo.hour=6.2;
+
     s.set(proof(i));
     this.save(true);
     return true;

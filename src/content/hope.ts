@@ -38,7 +38,22 @@ export const missions:Mission[]=[
  clue:'Terminal pemeliharaan • Prosedur pemulihan lokal. Pemeriksaan harus dilakukan sebelum akun aktif. Data hanya dapat dibaca dengan akun aktif.',
  options:['Pulihkan → Salin → Periksa','Periksa → Pulihkan → Salin','Periksa → Salin → Pulihkan'],correct:1,
  scene:['Aether · Pemeliharaan|Identitas peneliti pulih. Izin akses Cloud Cathedral aktif. Salinan lokal terverifikasi.','Leo|Ada diagram instalasi air di sini. Lampu dayanya merah. Tanpa listrik, semua rancangan ini belum bisa menghasilkan setetes pun.','Leo|Kusimpan salinannya. Aku jemput Ibu dulu.'],
- dispatch:'Kartu Mika sudah bisa membuka bagian logistik Cloud Cathedral. Ikuti jalur servis ke utara, lalu cari sayap tahanan.'}
+ dispatch:'Kartu Mika sudah bisa membuka bagian logistik Cloud Cathedral. Ikuti jalur servis ke utara, lalu cari sayap tahanan.'},
+{title:'Pertemuan Kembali',site:'cathedral',goal:'Buka sayap tahanan Cloud Cathedral dengan kredensial Mika. Evakuasi Lily ke kamp.',requires:['cathedral.complete','cathedral.end'],evidence:'evacuation',
+ clue:'Pintu tahanan • Kartu riset dikenali. Kade memblokir lift utama. Jalur servis terhubung ke tempat penjemputan Mara.',
+ options:['Panggil lift','Kunci semua pintu','Buka ruangan dan jalur servis'],correct:2,
+ scene:['Lily|Leo? Kenapa kamu kembali? Ibu sudah bilang kamu harus pergi.','Leo|Aku nggak bisa kehilangan Ibu juga.','Lily|Ayahmu ingin kamu tetap hidup.','Leo|Kalau begitu, kita harus tetap hidup bersama.','Mara Voss|Aku sudah di pintu servis. Biar kuantar Lily ke kamp. Leo, kembali ke api unggun dan hubungi kami.'],
+ dispatch:'Lily sudah aman. Air tinggal dua jeriken. Katanya kau tak perlu membalas dendam. Kalau kita mau hidup, pulihkan daya pusat pemurnian dari The Chip Fortress.'},
+ {title:'Perjuangan Terakhir',site:'fortress',goal:'Lewati pasukan Kade di The Chip Fortress dan pulihkan suplai daya ke Bunker Zero.',requires:['fortress.complete','fortress.end'],evidence:'power',
+ clue:'Jaringan cadangan • Pompa perlu 12 unit daya. Ada tiga bank terpisah. Alirkan tepat 12 tanpa memutus listrik klinik.',
+ options:['Bank utara 7 + selatan 5','Bank selatan 5 + timur 6','Klinik 6 + timur 6'],correct:0,
+ scene:['Kade|Matikan jalur cadangan. Kalau pemurni itu hidup, kita kehilangan kendali atas distribusi.','Leo|Terlambat. Lampu Bunker Zero sudah menyala.','Lily · Radio|Kamu sudah melakukan cukup banyak, Nak.','Leo|Aku tahu. Tapi kalau kita berhenti sekarang, mereka akan terus menguasai hidup kita.'],
+ dispatch:'Kami menangkap sinyal dari bawah kamp. Hubungi aku sekali lagi untuk membuka koordinat pintu servis Bunker Zero.'},
+ {title:'Harapan Terakhir',site:'zero',goal:'Tembus pertahanan terakhir, aktifkan pemurni dan sebarkan riset lewat jaringan Apex.',requires:['zero.known','zero.complete','zero.end'],evidence:'public',
+ clue:'Bunker Zero • Kade memutus sambungan pusat. Salinan riset tersimpan lokal. Jaringan Apex masih menjangkau setiap kamp. Pilih jalur distribusi.',
+ options:['Kirim ke pusat Aether','Muat salinan Mika → Nyalakan pemurni → Siarkan via Apex','Hapus arsip lokal'],correct:1,
+ scene:['Kade|Kau bisa membuka satu sumur. Siapa yang akan membangun sisanya?','Leo|Semua orang yang menerima ini.','Apex · Siaran terbuka|Pemurni aktif. Air layak minum. Salinan pertama diterima Dry Creek. Salinan kedua diterima Last Chance.','Leo|Mara, tutup kanal perusahaan. Biarkan kanal umum tetap terbuka. Aku pulang.'],
+ dispatch:'Airnya sudah sampai di sini. Aether masih berdiri, tapi sekarang setiap kamp bisa membuat pemurninya sendiri.'}
 ]
 export const checkpoint=(i:number)=>i===0?'debriefed':'act'+(i+1)+'.debriefed'
 export const proof=(i:number)=>'hope.'+missions[i].evidence

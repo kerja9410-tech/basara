@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Bunker Busters",
+  "productName": "BASARA - The Last Hope",
   "version": "1.2.0",
-  "identifier": "dev.bunkerbusters.game",
+  "identifier": "tech.kerja9410.basara",
   "build": {
     "devUrl": "http://localhost:5173",
     "frontendDist": "../dist-desktop",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Bunker Busters",
+        "title": "BASARA - The Last Hope",
         "width": 1600,
         "height": 900,
         "minWidth": 960,
@@ -35,9 +35,9 @@
       "deb"
     ],
     "category": "ActionGame",
-    "shortDescription": "First-person heist game: break into the tech elite's doomsday bunkers",
-    "longDescription": "They built bunkers. You brought lockpicks. Bunker Busters is a free first-person heist game set in a desert wasteland: scout the founders' doomsday bunkers, get past their half-broken security and Kade's contractors, and bring the water back to camp. Eight bunkers, a fully voiced story, lockpicking, circuit, keypad and hacking minigames, wolves, dust storms and a day-night cycle.",
-    "homepage": "https://bunker-busters.netlify.app/",
+    "shortDescription": "BASARA survival campaign",
+    "longDescription": "Leo follows the trail of his family across eight desert bunkers to recover a water purification system.",
+    "homepage": "https://github.com/kerja9410-tech/basara",
     "copyright": "Copyright © 2026 L0nE-F0x",
     "icon": [
       "icons/32x32.png",
@@ -65,14 +65,12 @@
         "uninstallerIcon": "icons/icon.ico"
       }
     },
-    "createUpdaterArtifacts": true
+    "createUpdaterArtifacts": false
   },
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEFFNjI2NjA2RTVFRjA0NEMKUldSTUJPL2xCbVppcmd6MVlGbjZUUmcwZHQyWGVaNEp0bEZYYjR2U2N5dDNtTkwrSHVxeEVFenkK",
-      "endpoints": [
-        "https://github.com/L0nE-F0x/Bunker-Busters/releases/latest/download/latest.json"
-      ],
+      "endpoints": [],
       "requireSignedVersion": true,
       "windows": {
         "installMode": "passive"
