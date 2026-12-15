@@ -36,7 +36,7 @@ export function openCredits(root: HTMLElement, audio: AudioEngine, opts: { onBug
   ov.innerHTML = `
     <div class="panel cr interactive"><div class="scan"></div>
       <div class="kicker">Credits</div>
-      <div class="big">Bunker Busters</div>
+      <div class="big">BASARA · The Last Hope</div><div>Fondasi game · Bunker Busters</div>
       <div class="by">A game by ${esc(DEVELOPER)} · <a class="cr-built" href="${esc(BUILT_BY_URL)}" target="_blank" rel="noopener" data-go="builtby" data-pad>Built by ${esc(BUILT_BY)}</a></div>
       <div class="rule"></div>
       <div class="cr-cols">

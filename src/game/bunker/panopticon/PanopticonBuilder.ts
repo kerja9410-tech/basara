@@ -1,3 +1,4 @@
+import { fieldUnit } from "../FieldUnit";
 import * as THREE from 'three/webgpu';
 import { Fn, uniform, positionLocal, positionWorld, normalWorld, cameraPosition, abs, dot, pow, float, smoothstep, fract, time, vec4 } from 'three/tsl';
 import type { Physics } from '@/engine/physics';
@@ -596,6 +597,7 @@ export class PanopticonBuilder implements BunkerShell {
     lidB.add(m.steel, box(0.86, 0.05, 0.02, 0, 0, 0.01));
     lid.add(lidB.build('panLockerLid'));
     this.interior.add(lid);
+    fieldUnit(this.interior,2,lk.x+Math.sin(lt)*.26,1.18,lk.z+Math.cos(lt)*.26,lt);
     this.lootSpots.push({ id: 'locker', pos: this.w(lk.x + Math.sin(lt) * 0.8, 1.0, lk.z + Math.cos(lt) * 0.8), mesh: lid });
     // the keeper's cistern under a hatch north of the centre: the hatch open, a pipe and a tap
     d.add(m.black, box(1.0, 0.02, 1.0, 0, 0.035, -1.9));

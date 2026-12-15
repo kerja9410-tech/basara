@@ -1,3 +1,4 @@
+import { fieldUnit } from "../FieldUnit";
 import * as THREE from 'three/webgpu';
 import type { Physics } from '@/engine/physics';
 import { box, cyl, beam, place, norm, MeshBatch, DistanceLod, shadowProxy } from '../../world/kit';
@@ -656,6 +657,7 @@ export class FortressBuilder implements BunkerShell {
     b.add(m.amber, box(0.6, 0.2, 0.02, x1 - 1.0, 1.4, dz - 0.31));
     b.add(m.dark, box(0.5, 0.3, 0.05, x1 - 1.0, 0.7, dz - 0.31));
     this.col(x1 - 1.0, 0.9, dz, 0.5, 0.9, 0.3);
+    fieldUnit(this.group,6,x1-1,.92,dz-.31,Math.PI);
     this.lootSpots.push({ id: 'dispenser', pos: this.w(x1 - 1.0, 1.0, dz - 1.1), mesh: new THREE.Group() });
     this.lootSpots.push({ id: 'kitdesk', pos: this.w(1.3, 1.0, dz - 0.9), mesh: new THREE.Group() });
   }

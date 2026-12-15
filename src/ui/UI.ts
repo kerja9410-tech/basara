@@ -1,3 +1,5 @@
+import { portrait } from "./Family";
+import { liveSettings } from "@/game/Live";
 import './styles.css';
 import { ICONS, EYE_ICON } from './icons';
 import type { Vector3 } from 'three/webgpu';
@@ -139,12 +141,12 @@ export class UI implements UIBridge {
   showTitle(opts: { canContinue: boolean; day?: number; backend: string; notice?: string; onContinue: () => void; onNew: () => void; onSettings: () => void; settings?: Settings; onChange?: (s: Settings) => void }) {
     const el = h('div', '', `
       <div class="logo">
-        <span class="l1">BASARA</span><span class="l2" style="font-size:0.57em">THE LAST HOPE</span>
-        <div class="glitch"><span>BASARA\n   THE LAST HOPE</span></div>
+        <span class="l1">BASARA</span><span class="l2" style="font-size:clamp(24px,4.1vw,60px);margin:0.24em 0 0;letter-spacing:.11em">THE LAST HOPE</span>
+        <div class="glitch"><span>BASARA</span></div>
       </div>
       <div class="tagline">Aether menguasai air. <b>Temukan Ibu.</b></div>
       <div class="menu interactive"></div>
-      <div class="title-foot"><span>v${__APP_VERSION__} · DAY ${(opts.day ?? 1284).toLocaleString('en-US')} · ${opts.backend.toUpperCase()}<span class="offline-status">${offlineLabel()}</span></span><span class="press">STAY OUTSIDE</span></div>`);
+      <div class="title-foot"><span>v${__APP_VERSION__} · DAY ${(opts.day ?? 1284).toLocaleString('en-US')} · ${opts.backend.toUpperCase()}<span class="offline-status">${offlineLabel()}</span></span><span class="press">LAST CHANCE / 01</span></div>`);
     el.id = 'title';
     const menu = el.querySelector('.menu')!;
     const add = (label: string, fn: () => void, primary = false, disabled = false) => {
@@ -160,6 +162,7 @@ export class UI implements UIBridge {
     add('New Game', () => { el.remove(); opts.onNew(); }, !opts.canContinue);
     add('Settings', opts.onSettings);
     add('Controls', () => this.showControls());
+    add("Blessfinity Live",liveSettings);
     // phones in the browser: put the game on the home screen (full screen, plays offline)
     if (isTouch && isPhone && !isInstalledApp()) add('Install app', () => openInstallSheet({ onGamePage: true }));
     menu.appendChild(this.minorRow());
@@ -258,14 +261,14 @@ export class UI implements UIBridge {
     el.innerHTML = `
       <div class="cs-side interactive">
         <div class="cs-top">
-          <div class="label">Day 1,284 · The Compact has one radio</div>
-          <h2>Who gets it?</h2>
+          <div class="label">Last Chance · Leo / 21</div>
+          <h2>Keahlian Leo</h2>
         </div>
         <div class="cs-cards" role="listbox"></div>
         <div class="panel cs-detail"></div>
         <div class="cs-actions">
           <button class="btn back">Back</button>
-          <button class="btn primary go">Take the radio</button>
+          <button class="btn primary go">Mulai prolog</button>
         </div>
       </div>`;
     const cards = el.querySelector('.cs-cards')!;
@@ -325,7 +328,7 @@ export class UI implements UIBridge {
       return `<span class="it" title="${esc(name)}">${ICONS[ITEMS[s.id]?.icon ?? ''] ?? ''}<b>${s.qty}</b><small>${esc(SHORT[s.id] ?? name)}</small></span>`;
     }).join('');
     return `<div class="scan"></div>
-      <div class="cs-name"><h3>${esc(a.name)}</h3><span class="role">${esc(a.role)}<i>·</i>“${esc(a.tagline)}”</span></div>
+      <div class="cs-name">${portrait(a.name)}<h3>${esc(a.name)}</h3><span class="role">${esc(a.role)}<i>·</i>“${esc(a.tagline)}”</span></div>
       <p class="cs-motive">${esc(a.motive)}</p>
       <p class="cs-desc"><b>${esc(a.playstyle)}</b> ${esc(a.description)}</p>
       <div class="cs-grid">
@@ -889,6 +892,7 @@ export class UI implements UIBridge {
       add('Save game', () => { opts.onSave(); });
       add('Settings', () => { opts.onSettings(); });
       add('Controls', () => this.showControls());
+    add("Blessfinity Live",liveSettings);
       if (isTouch && canFullscreen() && !isFullscreen()) add('Full screen', () => enterFullscreen());
       add('Quit to title', () => { quitting = true; close(); opts.onQuit(); });
       m.appendChild(this.minorRow());
@@ -945,6 +949,8 @@ export class UI implements UIBridge {
    */
   private speakerHead(speaker: string) {
     const [name, channel] = speaker.split(' · ');
+    const face=portrait(name);
+    if(face)return `<div class="spk thing">${face}<div><b>${esc(name)}</b><small>${esc(channel ?? "Keluarga")}</small></div></div>`;
     const p = PEOPLE.find((x) => x.name === name || (name === 'Wick' && x.id === 'wick'));
     if (!p) return `<div class="spk thing"><span class="mono" style="--pc:#c896ff">${esc(name.slice(0, 1))}</span><div><b>${esc(name)}</b><small>${esc(channel ?? 'Up close')}</small></div></div>`;
     const rep = this.state?.rep(p.id) ?? 0;

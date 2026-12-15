@@ -1,3 +1,4 @@
+import { fieldUnit } from "../FieldUnit";
 import * as THREE from 'three/webgpu';
 import type { Physics } from '@/engine/physics';
 import { box, cyl, beam, place, norm, MeshBatch, DistanceLod, shadowProxy } from '../../world/kit';
@@ -750,6 +751,7 @@ export class DomeBuilder implements BunkerShell {
     b.add(m.black, box(0.6, 1.9, 0.5, lp.x, y + 0.95, lp.z, lt));
     b.add(m.gold, box(0.03, 0.3, 0.03, lp.x + Math.sin(lt) * 0.26 + Math.cos(lt) * 0.2, y + 1.1, lp.z + Math.cos(lt) * 0.26 - Math.sin(lt) * 0.2, lt));
     this.col(lp.x, y + 0.95, lp.z, 0.3, 0.95, 0.26, lt);
+    fieldUnit(this.group,4,lp.x+Math.sin(lt)*.26,y+1.18,lp.z+Math.cos(lt)*.26,lt);
     this.lootSpots.push({ id: 'locker', pos: this.w(lp.x + Math.sin(lt) * 0.9, y + 1.0, lp.z + Math.cos(lt) * 0.9), mesh: new THREE.Group() });
     const gp = P(POD_R - 0.7, deg(215)), gt = deg(215) + Math.PI;
     b.add(m.post, box(1.2, 1.4, 0.7, gp.x, y + 0.7, gp.z, gt));

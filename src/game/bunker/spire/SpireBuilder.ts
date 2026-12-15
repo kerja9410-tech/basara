@@ -1,3 +1,4 @@
+import { fieldUnit } from "../FieldUnit";
 import * as THREE from 'three/webgpu';
 import type { Physics } from '@/engine/physics';
 import { box, cyl, beam, place, norm, MeshBatch, DistanceLod, shadowProxy } from '../../world/kit';
@@ -732,6 +733,7 @@ export class SpireBuilder implements BunkerShell {
     d.add(m.dark, box(1.4, 0.85, 0.05, P(RI - 0.12, THREE.MathUtils.degToRad(100)).x, y + 0.45, P(RI - 0.12, THREE.MathUtils.degToRad(100)).z, bt));
     d.add(m.steel, box(0.3, 0.12, 0.2, bp.x, y + 0.99, bp.z + 0.3, bt), cyl(0.05, 0.05, 0.25, bp.x - 0.2, y + 1.05, bp.z - 0.3, 8));
     this.col(bp.x, y + 0.45, bp.z, 0.75, 0.45, 0.36, bt);
+    fieldUnit(this.interior,3,bp.x,y+.93,bp.z,bt);
     this.lootSpots.push({ id: 'bench', pos: this.w(bp.x + Math.sin(bt) * 0.8, y + 1.0, bp.z + Math.cos(bt) * 0.8), mesh: new THREE.Group() });
   }
 

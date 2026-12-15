@@ -1,3 +1,4 @@
+import { fieldUnit } from "../FieldUnit";
 import * as THREE from 'three/webgpu';
 import type { Physics } from '@/engine/physics';
 import { box, cyl, beam, place, norm, MeshBatch, DistanceLod, shadowProxy } from '../../world/kit';
@@ -823,6 +824,7 @@ export class CathedralBuilder implements BunkerShell {
     b.add(m.glass, box(1.22, 1.15, 1.02, px, MEZZ + 0.72, pz));
     this.col(px, MEZZ + 0.65, pz, 0.6, 0.65, 0.5);
     this.lootSpots.push({ id: 'pallet', pos: this.w(px + 0.2, MEZZ + 1.0, pz + 1.2), mesh: new THREE.Group() });
+    fieldUnit(this.group,5,ddx+.57,MEZZ+1.025,ddz+.16);
     this.lootSpots.push({ id: 'desk', pos: this.w(ddx + 0.7, MEZZ + 1.0, ddz + 0.9), mesh: new THREE.Group() });
     // the returns shelf along the east wall: three years of things he sent back
     const sx = 5.4, szc = -30.2;

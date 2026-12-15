@@ -61,6 +61,10 @@ const STUBS = `(async () => {
   const spire = await import('/src/content/bunkers/spire.ts');
   const record = () => ({ has: (f) => game.state.has(f), kills: game.state.data.stats.kills ?? 0 });
   game.ui.choose = async (o) => {
+    if(o.choices[0].id.startsWith('signal')){
+      const {missions}=await import('/src/content/hope.ts');
+      return 'signal'+missions.find(m=>m.clue===o.text).correct;
+    }
     const i = window.__pick.findIndex((id) => o.choices.some((x) => x.id === id && !x.disabled));
     const want = i >= 0 ? window.__pick.splice(i, 1)[0] : null;
     let c = want ? o.choices.find((x) => x.id === want) : null;
@@ -118,7 +122,7 @@ const keepUp = async () => { await ev(`keepUp()`); await wait(400); };
 async function reload(why) {
   await ev(`game.save(true)`);
   await wait(300);
-  const saved = await ev(`(() => { const s = JSON.parse(localStorage.getItem('bunker-busters.save.v1')); return { flags: s.flags.length, pos: s.position.map((v) => +v.toFixed(1)), kb: Math.round(localStorage.getItem('bunker-busters.save.v1').length / 1024) }; })()`);
+  const saved = await ev(`(() => { const s = JSON.parse(localStorage.getItem('basara.hope.save.v1')); return { flags: s.flags.length, pos: s.position.map((v) => +v.toFixed(1)), kb: Math.round(localStorage.getItem('basara.hope.save.v1').length / 1024) }; })()`);
   log(`reload (${why}): ${saved.flags} flags, ${saved.kb} KB, at ${saved.pos.join(', ')}`);
   await p.goto(`${ORIGIN}/play/?webgl&continue`);
   await waitForGame(p, 240000);
@@ -509,7 +513,7 @@ await check('every act done in the quest log', `['act1', 'act2', 'act3', 'act4',
 await check('the story objective is the end', `(async () => { const m = await import('/src/content/story.ts'); return /Every door/.test(m.storyObjective({ has: (f) => game.state.has(f), archetype: game.state.archetype })); })()`);
 await check('the radio after the end: Mara\'s idle line, no debrief', `(async () => { const m = await import('/src/content/story.ts'); const r = m.campRadio({ has: (f) => game.state.has(f), archetype: game.state.archetype }); return !r.flags.length && /standpipe|list/.test(r.pages[0].text); })()`);
 for (const [bk, owner] of [['garage', 'Tanner'], ['apex', 'Vesper'], ['panopticon', 'Ezra'], ['spire', 'Prudence'], ['dome', 'HUNTER'], ['cathedral', 'Orrin'], ['fortress', 'Kit']]) await revisit(bk, owner);
-const stats = await ev(`(() => { const d = game.state.data; return { level: d.level, kills: d.stats.kills, picks: d.stats.picks, caught: d.stats.caught, days: d.days, flags: d.flags.length, saveKB: Math.round(localStorage.getItem('bunker-busters.save.v1').length / 1024), topups: window.__topups, keptUp: window.__keptUp }; })()`);
+const stats = await ev(`(() => { const d = game.state.data; return { level: d.level, kills: d.stats.kills, picks: d.stats.picks, caught: d.stats.caught, days: d.days, flags: d.flags.length, saveKB: Math.round(localStorage.getItem('basara.hope.save.v1').length / 1024), topups: window.__topups, keptUp: window.__keptUp }; })()`);
 console.log('    run:', JSON.stringify(stats));
 const errs = [...new Set(errors)];
 // engine/release.ts and kit.ts report a write to a released geometry, or a batch rebuilt after its parts went

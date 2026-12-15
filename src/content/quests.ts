@@ -81,42 +81,42 @@ export const QUESTS: QuestDef[] = [
     start: (v) => v.has('briefed'),
     steps: [
       {
-        id: 'note', text: 'Read the note on the pump island', at: 'gas',
-        hint: 'It\'s pinned to the dead pumps at Last Chance, a few steps from the fire. There\'s still water in the cooler behind them.',
+        id: 'note', text: 'Baca catatan di pompa bensin', at: 'gas',
+        hint: 'Periksa pompa dekat api unggun. Ada air di pendingin di belakangnya.',
         done: (v) => v.has('intel:intel.gas.note') || v.has('seen:garage') || v.has('garage.complete'),
       },
       {
-        id: 'garage', text: 'Find the Garage', at: 'garage',
+        id: 'garage', text: 'Cari The Garage', at: 'garage',
         hint: 'Northeast of camp, up the dirt spur off the highway. Look for the neon and the razor wire.',
         done: (v) => any(v, 'seen:garage', 'garage.gate.open', 'garage.gap.open', 'garage.complete'),
       },
       {
-        id: 'fence', text: 'Get past the fence', at: 'garage',
+        id: 'fence', text: 'Lewati pagar', at: 'garage',
         hint: 'Pick the padlock on the gate, blow it, or talk Tanner into opening it on the intercom. The blueprint at the Spire mentions a loose panel, too.',
         done: (v) => any(v, 'garage.gate.open', 'garage.gap.open', 'garage.side.open', 'garage.vault.open', 'garage.complete'),
       },
       {
-        id: 'vault', text: 'Open the Runway Room', at: 'garage',
+        id: 'vault', text: 'Buka Runway Room', at: 'garage',
         hint: 'It\'s inside, past the laser hall. Five pins, a keypad with an "obvious" code, or a charge at Demolition 5.',
         done: (v) => any(v, 'garage.vault.open', 'garage.complete'),
       },
       {
-        id: 'loot', text: 'Take the water and the Seed Manifest', at: 'garage',
+        id: 'loot', text: 'Ambil air dan buku Seed Manifest', at: 'garage',
         hint: 'The safe and both crates in the vault. The water comes with you even if your pack is full.',
         done: (v) => v.has('garage.complete'),
       },
       {
-        id: 'who', text: 'Find out who Tanner pays', optional: true, at: 'garage',
+        id: 'who', text: 'Selidiki pembayaran Tanner', optional: true, at: 'garage',
         hint: 'Ask him on the intercom (Social 2), or read the valve tag on the dirt spur below the Garage.',
         done: (v) => any(v, 'tanner.kade', 'lore.valve'),
       },
       {
-        id: 'permit', text: 'Find out why Dry Creek is dry', optional: true,
+        id: 'permit', text: 'Cari penyebab kekeringan di Dry Creek', optional: true,
         hint: 'There\'s a county clipboard on the highway, west of camp. Doc Ivers in Dry Creek remembers that summer, too.',
         done: (v) => any(v, 'lore.permit', 'creek.doc.permit'),
       },
       {
-        id: 'debrief', text: 'Radio Mara from the campfire', at: 'gas',
+        id: 'debrief', text: 'Hubungi Mara dari api unggun', at: 'gas',
         hint: 'Back at Last Chance, open the camp and call Mara. She wants the names read out.',
         done: (v) => any(v, 'act1.broadcast', 'act1.leverage', 'act1.deal'),
       },
@@ -154,42 +154,42 @@ export const QUESTS: QuestDef[] = [
     start: (v) => v.has('debriefed'),
     steps: [
       {
-        id: 'crew', text: 'Ask Dry Creek who would come west', at: 'creek',
+        id: 'crew', text: 'Cari pendamping di Dry Creek', at: 'creek',
         hint: 'Talk to people there and do their favours. Anyone who trusts you (standing 2, on the journal\'s People tab) will say yes.',
         done: (v) => CREW.some((f) => v.has(f)) || v.has('apex.complete'),
       },
       {
-        id: 'crew2', text: 'Find a second pair of hands', optional: true, at: 'creek',
+        id: 'crew2', text: 'Rekrut pendamping kedua', optional: true, at: 'creek',
         hint: 'Two people who trust you are better than one.',
         done: (v) => CREW.filter((f) => v.has(f)).length >= 2,
       },
       {
-        id: 'road', text: 'Reach Apex Vault, west of the salt', at: 'apex',
+        id: 'road', text: 'Capai Apex Vault di barat dataran garam', at: 'apex',
         hint: 'Her road leaves the highway at its west end and runs north past Dry Creek, along the salt. Kade has a gatehouse on it. Look for the rocket.',
         done: (v) => any(v, 'seen:apex', 'apex.hangar.open', 'apex.airlock.open', 'apex.complete'),
       },
       {
-        id: 'code', text: 'Learn how the airlock code works', optional: true, at: 'apex',
+        id: 'code', text: 'Pelajari kode pintu kedap', optional: true, at: 'apex',
         hint: 'There\'s a shift note near the end of her road. Or ask Vesper on the intercom like it\'s a feature request (Social 5), or skip the code and SPLICE the airlock at Electronics 3.',
         done: (v) => any(v, 'apex.code', 'apex.airlock.open', 'apex.complete'),
       },
       {
-        id: 'hangar', text: 'Get into the hangar', at: 'apex',
+        id: 'hangar', text: 'Masuki hanggar', at: 'apex',
         hint: 'Pick the five pins, short the door controller (Electronics 2), blow it (Demolition 3), or buzz Vesper on the intercom and give her a reason. The camera over the door sweeps the apron.',
         done: (v) => any(v, 'apex.hangar.open', 'apex.airlock.open', 'apex.vent.open', 'apex.vault.open', 'apex.complete'),
       },
       {
-        id: 'airlock', text: 'Get through the airlock', at: 'apex',
+        id: 'airlock', text: 'Lewati pintu kedap', at: 'apex',
         hint: 'The code is the launch clock over the door, hours and minutes, and it counts down. Splicing the controller gets you the door, the cameras and the lasers at once. There\'s also a vent on the hill\'s east side, if you know about it.',
         done: (v) => any(v, 'apex.airlock.open', 'apex.vent.open', 'apex.vault.open', 'apex.complete'),
       },
       {
-        id: 'vault', text: 'Open the Cistern Room', at: 'apex',
+        id: 'vault', text: 'Buka ruang penampungan air', at: 'apex',
         hint: 'Down the launch corridor. Jump the low beams and crouch under the high one, or kill the breaker by the inner door. Then six pins, or a big charge (Demolition 5).',
         done: (v) => any(v, 'apex.vault.open', 'apex.complete'),
       },
       {
-        id: 'loot', text: 'Take the water', at: 'apex',
+        id: 'loot', text: 'Ambil persediaan dan periksa log kendaraan', at: 'apex',
         hint: 'The cistern tap and both lockers. The water comes with you even if your pack is full.',
         done: (v) => v.has('apex.complete'),
       },
@@ -212,37 +212,37 @@ export const QUESTS: QuestDef[] = [
     start: (v) => v.has('act2.debriefed'),
     steps: [
       {
-        id: 'north', text: 'Reach the Panopticon, north of the salt', at: 'panopticon',
+        id: 'north', text: 'Capai The Panopticon di utara dataran garam', at: 'panopticon',
         hint: 'Cross the salt to its north shore and follow the valley up to its head. The tower is white with a red band, and the lamp on it is blue.',
         done: (v) => any(v, 'seen:panopticon', 'panopticon.gate.open', 'panopticon.complete'),
       },
       {
-        id: 'ada', text: 'Find Ada Ivers', optional: true, at: 'panopticon',
+        id: 'ada', text: 'Temukan Ada Ivers', optional: true, at: 'panopticon',
         hint: 'Doc\'s sister may be at one of the desks in the ring. Look for desk 7.',
         done: (v) => any(v, 'panopticon.ada.met', 'panopticon.ada.free'),
       },
       {
-        id: 'gate', text: 'Get through the face gate', at: 'panopticon',
+        id: 'gate', text: 'Lewati pemindai wajah', at: 'panopticon',
         hint: 'It opens for staff faces only. SPLICE yourself onto the staff list or short the motor (Electronics 3), blow the rails (Demolition 4), or talk to Ezra on the gate intercom. The lamp sweeps the valley every forty seconds; keep to the rocks.',
         done: (v) => any(v, 'panopticon.gate.open', 'panopticon.tower.open', 'panopticon.complete'),
       },
       {
-        id: 'cams', text: 'Blind the cameras on the tower', optional: true, at: 'panopticon',
+        id: 'cams', text: 'Nonaktifkan kamera menara', optional: true, at: 'panopticon',
         hint: 'In the yard round the tower. Each camera watches another one\'s junction box. Cut the one nobody watches first. Ada knows the order.',
         done: (v) => any(v, 'panopticon.cameras.off', 'panopticon.tower.open', 'panopticon.complete') || ['cam1', 'cam2', 'cam3', 'cam4'].every((c) => v.has(`panopticon.cam.${c}.off`)),
       },
       {
-        id: 'tower', text: 'Get into the tower', at: 'panopticon',
+        id: 'tower', text: 'Masuki menara', at: 'panopticon',
         hint: 'The door is on the tower\'s west side. The keypad code means something to Ezra (Ada knows it), or SPLICE the archive controller (Electronics 4), or a big charge (Demolition 5).',
         done: (v) => any(v, 'panopticon.tower.open', 'panopticon.complete'),
       },
       {
-        id: 'archive', text: 'Decide what happens to the archive', at: 'panopticon',
+        id: 'archive', text: 'Tentukan nasib arsip pengawasan', at: 'panopticon',
         hint: 'In the tower room. Ezra is at his monitor wall; the drive is in the rack behind him.',
         done: (v) => v.has('panopticon.archive'),
       },
       {
-        id: 'loot', text: 'Take the water', at: 'panopticon',
+        id: 'loot', text: 'Ambil air dan telusuri arsip tahanan', at: 'panopticon',
         hint: 'In the tower room: the cistern under the hatch, the locker and the archive shelf. The water comes with you even if your pack is full.',
         done: (v) => v.has('panopticon.complete'),
       },
@@ -265,37 +265,37 @@ export const QUESTS: QuestDef[] = [
     start: (v) => v.has('act3.debriefed'),
     steps: [
       {
-        id: 'road', text: 'Reach the Alignment Spire, above the Tube', at: 'alignment',
+        id: 'road', text: 'Capai Alignment Spire di atas terowongan', at: 'alignment',
         hint: 'Take the highway east until it climbs into the tablelands. A road with guardrails leaves it on the right, up to a white tower.',
         done: (v) => any(v, 'seen:alignment', 'spire.door.open', 'spire.complete'),
       },
       {
-        id: 'fenn', text: 'Find out what happened to Isaac Fenn', optional: true, at: 'alignment',
+        id: 'fenn', text: 'Selidiki nasib Isaac Fenn', optional: true, at: 'alignment',
         hint: 'A third of the way up the road, against the west guardrail, under a foil blanket.',
         done: (v) => v.has('spire.fenn'),
       },
       {
-        id: 'door', text: 'Get past the ethics door', at: 'alignment',
+        id: 'door', text: 'Lewati pintu ujian etika', at: 'alignment',
         hint: 'Under the canopy at the top of the road. It asks about things you\'ve done: answer truthfully. Or SPLICE a jailbreak (Electronics 4), show it a red-teamer\'s badge, or blow it (Demolition 5). Crouch over the red beams on the way up. With your weapon away, the sentinels won\'t fire.',
         done: (v) => any(v, 'spire.door.open', 'spire.office.open', 'spire.complete'),
       },
       {
-        id: 'noor', text: 'Wake the red-teamer on the eval floor', optional: true, at: 'alignment',
+        id: 'noor', text: 'Bangunkan penguji di lantai evaluasi', optional: true, at: 'alignment',
         hint: 'Up the first stair, in the glass room marked Eval 3. Knock.',
         done: (v) => v.has('spire.noor.met'),
       },
       {
-        id: 'up', text: 'Get to the top floor', at: 'alignment',
+        id: 'up', text: 'Capai lantai teratas', at: 'alignment',
         hint: 'Up the second stair, beside the first. Prudence\'s door takes a card (Noor has one), or SPLICE the reader (Electronics 4), or press the call button and talk to her.',
         done: (v) => any(v, 'spire.office.open', 'spire.complete'),
       },
       {
-        id: 'core', text: 'Decide what happens to the core', at: 'alignment',
+        id: 'core', text: 'Tentukan nasib inti pemurni', at: 'alignment',
         hint: 'At the plant along the north wall of the top floor. Pull the core and carry it home, or open the red valve and send the water down Benny\'s pipe to Dry Creek.',
         done: (v) => v.has('spire.core'),
       },
       {
-        id: 'loot', text: 'Take the water', at: 'alignment',
+        id: 'loot', text: 'Periksa meja kerja dan ambil persediaan', at: 'alignment',
         hint: 'On the top floor: the plant\'s tank, Prudence\'s supply cabinet and Benny\'s bench. The water comes with you even if your pack is full.',
         done: (v) => v.has('spire.complete'),
       },
@@ -318,42 +318,42 @@ export const QUESTS: QuestDef[] = [
     start: (v) => v.has('act4.debriefed'),
     steps: [
       {
-        id: 'road', text: 'Reach the Singularity Dome, south of the 5G tower', at: 'dome',
+        id: 'road', text: 'Capai Singularity Dome di selatan menara 5G', at: 'dome',
         hint: 'Past the 5G tower, Ascend\'s drive carries on south across the shelf to a glass dome with two steaming towers beside it.',
         done: (v) => any(v, 'seen:dome', 'dome.gate.open', 'dome.complete'),
       },
       {
-        id: 'hut', text: 'Look in the visitor hut', optional: true, at: 'dome',
+        id: 'hut', text: 'Periksa pos pengunjung', optional: true, at: 'dome',
         hint: 'Outside the gate, on the west side of the drive. Someone is sitting at the desk.',
         done: (v) => v.has('dome.hunter'),
       },
       {
-        id: 'gate', text: 'Get through the fence', at: 'dome',
+        id: 'gate', text: 'Lewati pagar', at: 'dome',
         hint: 'The gate wants Hunter\'s voice: the keynote reel from the Starlite would do. Or an EXIT Platinum pass, SPLICE (Electronics 3), a charge (Demolition 4), or the outfall grate on the east side.',
         done: (v) => any(v, 'dome.gate.open', 'dome.culvert.open', 'dome.door.open', 'dome.complete'),
       },
       {
-        id: 'door', text: 'Get into the dome', at: 'dome',
+        id: 'door', text: 'Masuki kubah', at: 'dome',
         hint: 'The airlock on the dome\'s north side. The keypad wants four digits: the man in the hut knew them. Or short it (Electronics 3), SPLICE it (Electronics 4), or blow it.',
         done: (v) => any(v, 'dome.door.open', 'dome.pod.open', 'dome.complete'),
       },
       {
-        id: 'gil', text: 'Find the human in the loop', optional: true, at: 'dome',
+        id: 'gil', text: 'Cari operator manusia', optional: true, at: 'dome',
         hint: 'In the west wing of the dome, at a desk with three monitors and a cot behind it.',
         done: (v) => v.has('dome.gil.met'),
       },
       {
-        id: 'pod', text: 'Get into the pod', at: 'dome',
+        id: 'pod', text: 'Masuki kapsul', at: 'dome',
         hint: 'Up the spiral round the mast in the middle of the dome. Hunter\'s badge opens the pod door, or Gil can from his desk, or SPLICE it (Electronics 5).',
         done: (v) => any(v, 'dome.pod.open', 'dome.complete'),
       },
       {
-        id: 'end', text: 'Decide what happens to the twin', at: 'dome',
+        id: 'end', text: 'Tentukan nasib salinan digital', at: 'dome',
         hint: 'At the Cluster\'s tank on the south side of the pod. Pull the breaker, or give it a new job.',
         done: (v) => v.has('dome.end'),
       },
       {
-        id: 'loot', text: 'Take the water', at: 'dome',
+        id: 'loot', text: 'Ambil persediaan dan pulihkan data', at: 'dome',
         hint: 'In the pod: the chilled-water tap, Hunter\'s locker and the spares cage. The water comes with you even if your pack is full.',
         done: (v) => v.has('dome.complete'),
       },
@@ -375,32 +375,32 @@ export const QUESTS: QuestDef[] = [
     start: (v) => v.has('act5.debriefed'),
     steps: [
       {
-        id: 'road', text: 'Reach the Cloud Cathedral in the north basin', at: 'cathedral',
+        id: 'road', text: 'Capai Cloud Cathedral di cekungan utara', at: 'cathedral',
         hint: 'Dropt\'s service road leaves the highway east of Recovery Point 7 and runs north across the basin. Look for a bell tower with drones round it.',
         done: (v) => any(v, 'seen:cathedral', 'cathedral.returns.open', 'cathedral.dock.open', 'cathedral.complete'),
       },
       {
-        id: 'in', text: 'Get inside', at: 'cathedral',
+        id: 'in', text: 'Masuki gedung', at: 'cathedral',
         hint: 'The returns kiosk on the east wall wants a Dropt order number, and Rider 9 had one. Or the dock door further along: pick the wicket, short the controller (Electronics 3), or a charge. Keep under cover from the drones.',
         done: (v) => any(v, 'cathedral.returns.open', 'cathedral.dock.open', 'cathedral.office.open', 'cathedral.complete'),
       },
       {
-        id: 'lo', text: 'Find whoever is running the shift', optional: true, at: 'cathedral',
+        id: 'lo', text: 'Temukan kepala sif', optional: true, at: 'cathedral',
         hint: 'On the west side of the crossing, past the floor, at a stand-up desk with a whiteboard behind it.',
         done: (v) => v.has('cathedral.lo.met'),
       },
       {
-        id: 'office', text: 'Get into the Day 1 office', at: 'cathedral',
+        id: 'office', text: 'Masuki kantor Day 1', at: 'cathedral',
         hint: 'Up the stair on the east side of the apse, behind the altar. Four digits on the keypad, SPLICE (Electronics 4), or a charge.',
         done: (v) => any(v, 'cathedral.office.open', 'cathedral.complete'),
       },
       {
-        id: 'end', text: 'Decide who the Cathedral belongs to', at: 'cathedral',
+        id: 'end', text: 'Tentukan pengelola fasilitas', at: 'cathedral',
         hint: 'At Orrin\'s console in the office. Turn the site key, or fill in the transfer form.',
         done: (v) => v.has('cathedral.end'),
       },
       {
-        id: 'loot', text: 'Take the Reserve', at: 'cathedral',
+        id: 'loot', text: 'Ambil cadangan dan buka jalur evakuasi', at: 'cathedral',
         hint: 'In the office: the pallet of water, Orrin\'s desk and the returns shelf. The water comes with you even if your pack is full.',
         done: (v) => v.has('cathedral.complete'),
       },
@@ -422,37 +422,37 @@ export const QUESTS: QuestDef[] = [
     start: (v) => v.has('act6.debriefed'),
     steps: [
       {
-        id: 'road', text: 'Reach the Chip Fortress under the southern range', at: 'fortress',
+        id: 'road', text: 'Capai The Chip Fortress di kaki pegunungan selatan', at: 'fortress',
         hint: 'Lattice\'s road leaves the highway east of Last Chance and runs south round the west side of the mesa. Look for the steam off the moat.',
         done: (v) => any(v, 'seen:fortress', 'fortress.bridge.open', 'fortress.complete'),
       },
       {
-        id: 'moat', text: 'Get across the moat', at: 'fortress',
+        id: 'moat', text: 'Seberangi parit', at: 'fortress',
         hint: 'The gatehouse by the queue lowers the drawbridge for a four-digit code; somebody in the queue had a theory. Or SPLICE it (Electronics 3), blow the winch (Demolition 4), drain the moat at the pump house on the west bank, or swim it and pick the frost door in the west wall.',
         done: (v) => any(v, 'fortress.bridge.open', 'fortress.postern.open', 'fortress.keep.open', 'fortress.complete'),
       },
       {
-        id: 'keep', text: 'Get into the keep', at: 'fortress',
+        id: 'keep', text: 'Masuki benteng', at: 'fortress',
         hint: 'The keep\'s door is on its north face. Pick it, short it (Electronics 4), SPLICE it, or ask the technicians.',
         done: (v) => any(v, 'fortress.keep.open', 'fortress.complete'),
       },
       {
-        id: 'marek', text: 'Find the lead technician', optional: true, at: 'fortress',
+        id: 'marek', text: 'Temui kepala teknisi', optional: true, at: 'fortress',
         hint: 'In the locker room on the east side of the keep\'s hall, sitting next to a heater.',
         done: (v) => v.has('fortress.marek.met'),
       },
       {
-        id: 'vault', text: 'Power the vault door', at: 'fortress',
+        id: 'vault', text: 'Aktifkan pintu brankas', at: 'fortress',
         hint: 'The power board is in the west room. It has three units and the vault door needs two, so switch off what you can do without.',
         done: (v) => any(v, 'fortress.vault.open', 'fortress.complete'),
       },
       {
-        id: 'end', text: 'Decide where the Fortress\'s power goes', at: 'fortress',
+        id: 'end', text: 'Atur distribusi daya utama', at: 'fortress',
         hint: 'At the allocation console on Kit\'s desk. Turn the master key and let the chillers die, or rewrite the table.',
         done: (v) => v.has('fortress.end'),
       },
       {
-        id: 'loot', text: 'Take the water', at: 'fortress',
+        id: 'loot', text: 'Ambil persediaan dan pulihkan jalur cadangan', at: 'fortress',
         hint: 'In the vault: the drinking tank, the dispenser and Kit\'s desk. The water comes with you even if your pack is full.',
         done: (v) => v.has('fortress.complete'),
       },
@@ -474,42 +474,42 @@ export const QUESTS: QuestDef[] = [
     start: (v) => v.has('zero.known'),
     steps: [
       {
-        id: 'hatch', text: 'Open the manway on the forecourt', at: 'zero',
+        id: 'hatch', text: 'Buka palka di halaman pompa', at: 'zero',
         hint: 'East of the store, where Hollis parks. The padlock has four dials, and Mara\'s permit has the bore\'s depth. Or pick it, or blow it in the middle of the camp.',
         done: (v) => any(v, 'zero.hatch.open', 'zero.complete'),
       },
       {
-        id: 'down', text: 'Climb down', at: 'zero',
+        id: 'down', text: 'Turuni tangga', at: 'zero',
         hint: 'Sixty rungs from the manway. The door at the bottom isn\'t locked.',
         done: (v) => any(v, 'zero.door61.open', 'zero.complete'),
       },
       {
-        id: 'gate', text: 'Get through the clock gate', at: 'zero',
+        id: 'gate', text: 'Lewati gerbang jam', at: 'zero',
         hint: 'Halfway down the showroom. Its keypad takes the time on the flip clock over it, hours and minutes. Or short it (Electronics 3), SPLICE it (Electronics 4), or blow it.',
         done: (v) => any(v, 'zero.clock.open', 'zero.complete'),
       },
       {
-        id: 'bays', text: 'Read the change orders', optional: true, at: 'zero',
+        id: 'bays', text: 'Baca perintah perubahan', optional: true, at: 'zero',
         hint: 'On the placards in front of each display in the showroom, one for each founder.',
         done: (v) => ['garage', 'apex', 'panopticon', 'spire', 'dome', 'cathedral', 'fortress'].every((b) => v.has(`zero.bay.${b}`)),
       },
       {
-        id: 'vault', text: 'Power Model Zero', at: 'zero',
+        id: 'vault', text: 'Nyalakan Model Zero', at: 'zero',
         hint: 'The board is in the room off the east wall, at the far end of the showroom. It has four units and Model Zero needs two, so switch off what you can get past without.',
         done: (v) => any(v, 'zero.zero.open', 'zero.complete'),
       },
       {
-        id: 'agnes', text: 'Talk to the builder', at: 'zero',
+        id: 'agnes', text: 'Bicaralah dengan perancang bunker', at: 'zero',
         hint: 'In the glass booth by the well, at her drafting table.',
         done: (v) => v.has('zero.agnes'),
       },
       {
-        id: 'end', text: 'Decide who Zero belongs to', at: 'zero',
+        id: 'end', text: 'Tentukan pengelola sumur', at: 'zero',
         hint: 'At the master board behind Agnes. Keep the key for Last Chance, or break it and send the well up to the forecourt (ask her about the well first).',
         done: (v) => v.has('zero.end'),
       },
       {
-        id: 'loot', text: 'Take the water', at: 'zero',
+        id: 'loot', text: 'Ambil air dan aktifkan pemurni', at: 'zero',
         hint: 'The cistern, the stores and Agnes\'s plan chest are in the well hall. The water comes with you even if your pack is full.',
         done: (v) => v.has('zero.complete'),
       },
@@ -1265,6 +1265,8 @@ for(const [i,m] of missions.entries()){
   const q=QUESTS.find(q=>q.id==="act"+(i+1))!;
   q.title="Bab "+(i+1)+" · "+m.title;
   q.blurb=m.goal;
+  q.wrap=undefined;
+  if(i>0)q.steps.push({id:'radioHope',text:'Kembali ke api unggun dan hubungi Mara',at:'gas',done:v=>v.has('act'+(i+1)+'.debriefed')});
 }
 export const QUEST = Object.fromEntries(QUESTS.map((q) => [q.id, q])) as Record<string, QuestDef>;
 

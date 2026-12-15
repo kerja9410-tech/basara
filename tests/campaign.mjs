@@ -34,4 +34,35 @@ try{
    console.log('OK',i+1,m.title)
  }
  assert.equal(current(view.has),-1)
+ const {Live,effects}=await load('game/Live')
+ const {binds}=await load('engine/bindings')
+ let listen
+ globalThis.addEventListener=(_,cb)=>{listen=cb}
+ globalThis.document={createElement:()=>({style:{},remove(){}}),body:{append(){}},querySelector:()=>null}
+ const live=new Live()
+ const events=[]
+ const position={distanceTo:()=>150}
+ const g={state:s,player:{position,stamina:0,yaw:0},landmarks:{campPosition:{}},recovery:{summon:()=>events.push('npc')},weather:{storm:()=>events.push('storm'),auto:()=>events.push('auto')},audio:{play:()=>events.push('audio')},ui:{toast:()=>{},banner:()=>events.push('banner')},bunkers:[{alarm:0,b:{origin:{distanceTo:()=>20}}}]}
+ assert.equal(effects.length,25)
+ live.running=true
+ const before=JSON.stringify(s.data.flags)
+ for(let i=0;i<25;i++){
+   const e={shiftKey:true,altKey:true,code:'Key'+String.fromCharCode(65+i),preventDefault(){},stopImmediatePropagation(){}}
+   listen(e);listen(e)
+   assert.deepEqual(live.pending,[i])
+   const speed=live.tick(g,.1)
+   listen(e);assert.equal(live.pending.length,0)
+   if(i===4){const hp=s.data.health;s.damage(32);assert.equal(hp,s.data.health)}
+   if(i===5)assert.ok(speed>1)
+   if(i===14)assert.ok(speed<1)
+   if(i===24)assert.ok(live.dusk)
+   live.tick(g,16)
+   assert.equal(live.timers.size,0)
+   assert.equal(JSON.stringify(s.data.flags),before)
+ }
+ assert.equal(g.bunkers[0].alarm,6)
+ assert.ok(events.includes('npc')&&events.includes('banner')&&events.includes('auto'))
+ assert.ok(binds.actionsOf('KeyW').length)
+ live.reset(g)
+ console.log('OK 25 keyboard triggers and cooldowns')
 }finally{await vite.close()}

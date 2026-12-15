@@ -409,6 +409,7 @@ export function journalEntries(v: StoryView): JournalEntry[] {
   const add = (flag: string, title: string, body: string) => {
     if (v.has(flag)) out.push({ title, body });
   };
+  missions.forEach((m,i)=>add('hope.scan.'+i,'Aether / '+m.title,m.clue));
   missions.forEach((m,i)=>add(proof(i),m.title,scene(i).map(p=>p.speaker+' · '+p.text).join(' ')));
   add('briefed', 'The rule on the receipt', 'Take what the living need. Leave him alive if you can. Don\'t become the person on the other side of the lock. The Compact is a radio net between the camps that still answer. It isn\'t an army. Day 1,284, and Last Chance is running out of water.');
   add('briefed', a.name, a.journal);

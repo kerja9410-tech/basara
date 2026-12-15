@@ -1,3 +1,4 @@
+import { fieldUnit } from "./FieldUnit";
 import * as THREE from 'three/webgpu';
 import { uniform, vec2, vec3, vec4, float, time, sin, uv, smoothstep, abs, Fn, texture, color, mix, step, normalize, cameraPosition, positionWorld, normalWorld, dot, pow, clamp } from 'three/tsl';
 import { noise } from '@/engine/noiseTex';
@@ -863,6 +864,7 @@ export class GarageBuilder implements BunkerShell {
       }
       this.interior.add(g);
       this.col(cx, 0.5, cz, 0.7, 0.5, 0.5);
+      if(id==="safe")fieldUnit(g,0,0,1.3,0);
       this.lootSpots.push({ id, pos: this.w(cx, 0.8, cz + 0.9), mesh: g, lid });
     }
     // founder shrine: magazine cover + mannequin in hoodie + ring light

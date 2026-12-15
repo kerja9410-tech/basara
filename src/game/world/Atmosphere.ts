@@ -83,6 +83,7 @@ function lerpColor(a: string, b: string, t: number, out: THREE.Color) {
  * Sky and fog share one `haze(rd)` function so distant terrain melts seamlessly into the horizon.
  */
 export class Atmosphere {
+  liveDusk=false;
   hour = 17.1; // golden hour
   dayLengthMinutes = 26; // real minutes per in-game day
   paused = false;
@@ -536,7 +537,7 @@ export class Atmosphere {
     (this.uUpwind.value as THREE.Vector2).set(-this.windDir.x, -this.windDir.y);
 
     // sun path
-    const th = ((this.hour - 6) / 12) * Math.PI;
+    const th = (((this.liveDusk ? 18 : this.hour) - 6) / 12) * Math.PI;
     const sunDir = this.uSunDir.value as THREE.Vector3;
     sunDir
       .copy(this.setDir)

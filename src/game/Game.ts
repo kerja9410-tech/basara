@@ -1,3 +1,4 @@
+import { Live } from "./Live";
 import * as THREE from 'three/webgpu';
 import { Fn, vec4, vec3, uv, length, smoothstep, time, sin, float, color } from 'three/tsl';
 import type { QualitySettings } from '@/engine/renderer';
@@ -118,7 +119,7 @@ const SAVE_OFF = 'Saving is off. This browser won\'t let the game store anything
 const SAVE_FULL = 'Couldn\'t save: the browser\'s storage for this site is full. Free some space, then save from the pause menu.';
 const SAVE_ELSEWHERE = 'This run is open in another tab now, so this tab has stopped saving. Quit to the title and Continue to play here again.';
 /** Tabs of the game in one browser: the tab that started (or continued) a run most recently owns the save. */
-const CHANNEL = 'bunker-busters';
+const CHANNEL = 'basara.hope';
 
 /** Only two hand looks exist. Work gloves for the Brute and the Scout, thin ones for the Fixer and the Defector. */
 function handArchetype(id: string) {
@@ -140,6 +141,7 @@ function armsHelp() {
 }
 
 export class Game {
+  private live = new Live();
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 6000);
   physics = new Physics();
@@ -998,6 +1000,21 @@ export class Game {
         primary: { label: c.label, available: () => true, run: () => this.takeCache(c.id) },
       });
     }
+    const sources=['safe','tank_a','locker','bench','locker','desk','dispenser','plans'];
+    this.bunkers.forEach((b,i)=>{
+      const spot=b.b.lootSpots.find(o=>o.id===sources[i]);
+      if(!spot)return;
+      this.interactables.push({
+        id:'aether.'+i,pos:spot.pos.clone().add(new THREE.Vector3(0,.32,0)),radius:2,
+        visible:()=>!!this.state && !this.state.has('hope.scan.'+i) && current(k=>this.state!.has(k))===i,
+        primary:{label:'Aether • '+missions[i].title,available:()=>true,run:()=>this.withMinigame('idle',async()=>{
+          const s=this.state!;
+          await this.ui.pages([{speaker:'Aether · 0'+(i+1),text:missions[i].clue},
+            {speaker:'Leo',text:'Kusalin petunjuk ini ke radio. Setelah urusan di sini beres, aku bisa melanjutkan dari kamp.'}],'Salin');
+          if(s.set('hope.scan.'+i))s.addXP(25,'Aether / '+missions[i].title);
+        })}
+      });
+    });
     this.interactables.push(...this.bunkers.flatMap((b) => b.interactables), ...this.settlement.interactables, ...this.sites.flatMap((s) => s.interactables));
   }
 
@@ -1335,6 +1352,7 @@ export class Game {
 
   // ------------------------------------------------------------------ modes
   toTitle() {
+    this.live.reset(this);
     this.mode = 'title';
     this.hudHidden = false;
     this.titleT = 0;
@@ -1416,6 +1434,7 @@ export class Game {
   }
 
   private startGame(state: GameState) {
+    this.live.reset(this); this.live.running=true;
     this.state = state;
     this.mode = 'playing';
     this.hudHidden = false;
@@ -2411,7 +2430,8 @@ export class Game {
   /** The tracked quest (or the main story) speaks unless you're standing at the Garage. */
   private objective(): string {
     const here = this.garage.objective() || this.apex.objective() || this.panopticon.objective() || this.spire.objective() || this.dome.objective() || this.cathedral.objective() || this.fortress.objective() || this.zero.objective();
-    const label = !here || this.garage.objective() ? undefined : this.apex.objective() ? 'Act II · Apex Vault' : this.panopticon.objective() ? 'Act III · The Panopticon' : this.spire.objective() ? 'Act IV · The Alignment Spire' : this.dome.objective() ? 'Act V · The Singularity Dome' : this.cathedral.objective() ? 'Act VI · The Cloud Cathedral' : this.fortress.objective() ? 'Act VII · The Chip Fortress' : 'Act VIII · Bunker Zero';
+    const chapter=this.state?current(k=>this.state!.has(k)):-1;
+    const label = chapter>=0 ? 'Bab '+(chapter+1)+' · '+missions[chapter].title : !here || this.garage.objective() ? undefined : this.apex.objective() ? 'Act II · Apex Vault' : this.panopticon.objective() ? 'Act III · The Panopticon' : this.spire.objective() ? 'Act IV · The Alignment Spire' : this.dome.objective() ? 'Act V · The Singularity Dome' : this.cathedral.objective() ? 'Act VI · The Cloud Cathedral' : this.fortress.objective() ? 'Act VII · The Chip Fortress' : 'Act VIII · Bunker Zero';
     return this.story ? this.story.objective(here, label).text : here;
   }
 
@@ -2468,6 +2488,7 @@ export class Game {
     const held = this.mode === 'playing' && this.ui.modalOpen;
     this.weather.update(dt, this.mode === 'playing' && !this.ui.modalOpen);
     this.atmo.cover = damp(this.atmo.cover, this.mode === 'playing' && this.zero?.underground ? 1 : 0, 4, dt);
+    this.atmo.liveDusk=this.live.dusk;
     this.atmo.update(held ? 0 : dt, focusPos);
     updateRim(this.atmo.sunColor, 0.35 + (1 - Math.min(1, Math.max(0, this.atmo.sunElevation * 3))) * 0.5);
     (this.post.godrayColor.value as THREE.Color).copy(this.atmo.sunColor).multiplyScalar(this.atmo.isNight ? 0.25 : 1);
@@ -2651,6 +2672,7 @@ export class Game {
     // The body keeps the build honest: quiet feet, a heavy pack, a dry mouth.
     if (!blocked) s.tickNeeds(dt);
     let sp = s.archetype.stats.speed;
+    if(!blocked && !this.takenAway && s.data.health>0 && s.has("briefed") && !player.trav.active) sp*=this.live.tick(this,dt);
     const worst = Math.min(s.data.hunger, s.data.thirst);
     if (worst < 30) sp *= 0.86;
     if (worst < 12) sp *= 0.8;

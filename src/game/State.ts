@@ -310,7 +310,9 @@ export class GameState {
   }
 
   // ---------- health ----------
+  protectedByLive=false;
   damage(amount: number) {
+    if(this.protectedByLive)return;
     let mult = 1 / this.archetype.stats.toughness;
     if (this.capstone('demolition') === 'blastproof') mult *= 0.75;
     const d = Math.round(amount * mult);

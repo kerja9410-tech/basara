@@ -1,3 +1,4 @@
+import { fieldUnit } from "../FieldUnit";
 import * as THREE from 'three/webgpu';
 import { uniform, vec3 } from 'three/tsl';
 import type { Physics } from '@/engine/physics';
@@ -819,6 +820,7 @@ export class ApexBuilder implements BunkerShell {
       this.interior.add(g);
       this.physics.addBox(this.w(x, 0.45, z), { x: Math.abs(Math.cos(ry)) * 0.8 + Math.abs(Math.sin(ry)) * 0.45, y: 0.45, z: Math.abs(Math.sin(ry)) * 0.8 + Math.abs(Math.cos(ry)) * 0.45 }, 0);
       const front = V(Math.sin(ry), 0, Math.cos(ry)).multiplyScalar(1);
+      if(id==="tank_a")fieldUnit(g,1,0,.48,.46);
       this.lootSpots.push({ id, pos: this.w(x + front.x, 0.8, z + front.z), mesh: g, lid });
     };
     locker('tank_a', -16.6, -26.5, Math.PI / 2);

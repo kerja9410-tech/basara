@@ -1,3 +1,4 @@
+import { fieldUnit } from "../FieldUnit";
 import * as THREE from 'three/webgpu';
 import type { Physics } from '@/engine/physics';
 import { box, cyl, beam, place, norm, MeshBatch, DistanceLod, shadowProxy } from '../../world/kit';
@@ -803,6 +804,7 @@ export class ZeroBuilder implements BunkerShell {
     b.add(m.wood, box(1.2, 0.8, 0.6, x0 + 1.4, FY + 0.4, z1 - 0.4));
     for (let k = 0; k < 4; k++) b.add(m.dark, box(1.0, 0.02, 0.01, x0 + 1.4, FY + 0.15 + k * 0.18, z1 - 0.7));
     this.col(x0 + 1.4, FY + 0.4, z1 - 0.4, 0.6, 0.4, 0.3);
+    fieldUnit(this.interior,7,x0+1.4,FY+.8,z1-.4,Math.PI);
     this.lootSpots.push({ id: 'plans', pos: this.w(x0 + 1.4, FY + 1.0, z1 - 1.2), mesh: new THREE.Group() });
     // the radio on the chest (she listens to the band), a stool by the table
     b.add(m.dark, box(0.4, 0.22, 0.2, x0 + 1.1, FY + 0.91, z1 - 0.4));

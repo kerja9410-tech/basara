@@ -289,6 +289,17 @@ export class AudioEngine {
 
   /** Speak a line (see ./voice.ts). Resolves to its spoken length in seconds, 0 if nothing was voiced. */
   speak(speaker: string, text: string, opts?: { pos?: THREE.Vector3; variant?: number }): Promise<number> {
+    if(this.started && this.voicesOn && /^(Mika|Lily|Leo|Kade|Aether|Apex|Hari Terakhir|Last Chance)( ·|$)/.test(speaker) && typeof speechSynthesis!=='undefined'){
+      const voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('id') && v.localService);
+      if(voice){
+        speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(text);
+        u.voice=voice;u.lang='id-ID';u.volume=this.volume.master*this.volume.voice;
+        u.pitch=speaker.startsWith('Lily')?1.13:speaker.startsWith('Mika')?.82:speaker.startsWith('Kade')?.72:1;
+        speechSynthesis.speak(u);
+        return Promise.resolve(text.length/14);
+      }
+    }
     return this.started ? this.voice.say(speaker, text, opts) : Promise.resolve(0);
   }
 
@@ -299,6 +310,7 @@ export class AudioEngine {
 
   /** Cut the conversation voice off (a card closed). */
   hush() {
+    if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel();
     if (this.started) this.voice.hush();
   }
 
