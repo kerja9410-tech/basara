@@ -64,7 +64,8 @@ import type { GameContext, Interactable, UIBridge } from './context';
 import { UI, type HudFrame } from '@/ui/UI';
 import { MapData, LANDMARK_MARKERS, type MapMarker } from '@/ui/Minimap';
 import { SPAWN, WORLD_INTEL, LANDMARKS } from '@/content/world';
-import { WORLD_CACHES, briefingFor, debriefFor, campRadio, pendingDebrief, epilogueFor, DEBRIEF_CHOICE, type DebriefChoice } from '@/content/story';
+import { missions, proof, current, ready, scene, prologue } from '@/content/hope';
+import { WORLD_CACHES, campRadio, pendingDebrief, DEBRIEF_CHOICE, type DebriefChoice } from '@/content/story';
 import { CAMP, type CampView } from '@/content/camp';
 import { Story } from './Story';
 import { FastTravel, clockText } from './travel';
@@ -1168,7 +1169,7 @@ export class Game {
     void this.withMinigame('idle', async () => {
       for (;;) {
         const why = await this.ui.camp({
-          radioLabel: debrief ? 'Radio Mara · read the names' : radioDue ? `Radio Mara · ${radioDue.label}` : 'Raise Mara on the radio',
+          radioLabel: debrief ? 'Radio Mara · Kotak Mika' : radioDue ? `Radio Mara · ${radioDue.label}` : 'Raise Mara on the radio',
           people: CAMP.filter((m) => m.present(campView())).map((m) => ({ id: m.id, name: m.name, role: m.role })),
           onRest: () => {
             const full = s.skill('survival') >= 5;
@@ -1189,9 +1190,12 @@ export class Game {
         if (why === 'radio') {
           if (debrief) await this.runDebrief();
           else {
+            const chapter=current(k=>s.has(k));
+            if(radioDue && !await this.recoverEvidence(chapter)) return;
             const call = campRadio({ has: (f) => s.has(f), archetype: s.archetype });
             await this.ui.pages(call.pages, 'Back to the fire');
             for (const f of call.flags) s.set(f);
+            if(call.flags.length) { this.story?.sync(); this.save(true); }
             // the last debrief: the end of the story (the valley stays open)
             if (call.flags.includes('act8.debriefed')) {
               const st = s.data.stats;
@@ -1201,14 +1205,14 @@ export class Game {
               await this.ui.endCard({
                 day: `Day ${n(day)}`,
                 lines: [
-                  'Eight bunkers, from a garage with a fence nobody paid for to a well under your own camp.',
-                  'That\'s the end of the story. The valley is still there, and so is the road.',
+                  'Matahari terbit. Di Last Chance, antrean pertama air bersih mengular sampai ke pompa.',
+                  'Harapan tidak mengembalikan mereka yang telah pergi. Namun, harapan memberi kita alasan untuk terus hidup.',
                 ],
                 stats: [[n(st.picks), st.picks === 1 ? 'lock picked' : 'locks picked'], [n(st.caught), st.caught === 1 ? 'time caught' : 'times caught'], [n(hours), hours === 1 ? 'hour on the road' : 'hours on the road'], [n((s.data.days ?? 0) + 1), 'days in the valley']],
                 doors: this.bunkers.map((bk) => [bk.def.name, bk.def.id === 'dome' ? 'Hunter Vale' : bk.def.owner.name] as [string, string]),
               });
               this.audio.sting('busted');
-              this.ui.banner('BUNKER MASTER', 'Every door in the valley, opened.', 'good');
+              this.ui.banner('BASARA', 'Penelitian Mika telah dibagikan.', 'good');
               this.save(true);
             }
             // the Spire's core goes on the bench by the pumps (spire/taps.ts draws it there from now on)
@@ -1258,11 +1262,33 @@ export class Game {
   }
 
   /** Mara reads the names, Vesper cuts in, and you decide what the ledger is for. Escape defers it. */
+  private async recoverEvidence(i:number) {
+    const s=this.state!;
+    if(!ready(i,k=>s.has(k))) return false;
+    if(s.has(proof(i))) return true;
+    const m=missions[i];
+    for (;;) {
+      const answer=await this.ui.choose({
+        speaker:'AETHER / '+(i+1)+' · '+m.title, text:m.clue,
+        choices:m.options.map((label,j)=>({id:'signal'+j,label}))
+      });
+      if(!answer) return false;
+      if(answer==='signal'+m.correct) break;
+      await this.ui.pages([{speaker:'Leo',text:'Sinyalnya putus. Coba periksa petunjuknya lagi.'}],'Ulangi');
+    }
+    await this.ui.pages(scene(i),'Simpan bukti');
+    if(i===0) s.addItem('medkit',1);
+    if(i===7) this.atmo.hour=6.2;
+    s.set(proof(i));
+    this.save(true);
+    return true;
+  }
+
   private async runDebrief() {
     const s = this.state!;
     // already decided (the game closed during the epilogue, before `debriefed`): hear how it ended, don't choose twice
     const made = (['broadcast', 'leverage', 'deal'] as DebriefChoice[]).find((c) => s.has(`act1.${c}`));
-    if (!made) await this.ui.pages(debriefFor(s.archetype, { has: (f) => s.has(f), archetype: s.archetype }), 'Decide');
+    if (!await this.recoverEvidence(0)) return;
     const pick = made ?? ((await this.ui.choose(DEBRIEF_CHOICE)) as DebriefChoice | null);
     if (!pick) {
       this.ui.toast('Mara: "Take a minute. The ledger isn\'t going anywhere. Neither is she."', 'info');
@@ -1272,7 +1298,7 @@ export class Game {
       if (pick === 'deal') s.removeItem('seed_manifest', 1);
       s.set(`act1.${pick}`);
     }
-    await this.ui.pages(epilogueFor(s.archetype, pick), 'Close the radio');
+    await this.ui.pages([{speaker:'Mara Voss',text:missions[0].dispatch}], 'Tutup radio');
     if (s.set('debriefed')) {
       s.data.thirst = 100;
       s.data.hunger = Math.min(100, s.data.hunger + 35);
@@ -1551,9 +1577,11 @@ export class Game {
     } else if (this.player) {
       this.player.frozen = true;
       this.busy = true;
-      void this.ui.pages(briefingFor(state.archetype)).then(() => {
+      void this.ui.pages(prologue).then(() => {
         state.set('briefed');
         state.set('intro');
+        state.data.thirst = 28;
+        this.save(true);
         warnStorage();
         // where the menus are, then the gun in your hand: one after the other, not over each other
         if (state.set('tut.menus')) setTimeout(() => { if (this.state === state) this.ui.toast(TUT.menus(), 'info'); }, 1500);
@@ -2587,6 +2615,18 @@ export class Game {
     const s = this.state!;
     const input = this.input;
     const blocked = this.ui.modalOpen || this.ui.minigameOpen || this.busy;
+    if(!blocked && s.has('briefed') && s.data.health>0 && !this.takenAway){
+      const i=current(k=>s.has(k));
+      if(i>=0 && !s.has(proof(i)) && ready(i,k=>s.has(k)) && !s.has('hope.deferred.'+i)){
+        void this.withMinigame('idle',async()=>{
+          if(!await this.recoverEvidence(i)){
+            s.set('hope.deferred.'+i);
+            this.ui.toast('Buka radio kamp untuk melanjutkan pemulihan data.', 'info');
+          }
+        });
+        return;
+      }
+    }
     input.enabled = !blocked;
     this.cam.enabled = !blocked && input.locked;
 

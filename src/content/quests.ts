@@ -1,3 +1,4 @@
+import { missions } from "./hope";
 import type { PersonId, SkillId } from './types';
 import { LORE_SERIES } from './world';
 
@@ -1260,6 +1261,11 @@ export const STORY_SPOTS: Record<string, [number, number]> = {
 /** The Survey Says stakes (sites/errands.ts places them). */
 export const STAKES = ['q.wick.stake.a', 'q.wick.stake.b', 'q.wick.stake.c'];
 
+for(const [i,m] of missions.entries()){
+  const q=QUESTS.find(q=>q.id==="act"+(i+1))!;
+  q.title="Bab "+(i+1)+" · "+m.title;
+  q.blurb=m.goal;
+}
 export const QUEST = Object.fromEntries(QUESTS.map((q) => [q.id, q])) as Record<string, QuestDef>;
 
 /** Flags that mean the quest's ending has been chosen (or, with no outcomes, every step is done). */

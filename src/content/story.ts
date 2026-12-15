@@ -1,3 +1,4 @@
+import { missions, current, ready, proof, scene } from './hope';
 import type { ArchetypeDef } from './types';
 
 export interface StoryPage {
@@ -70,7 +71,10 @@ const DEBRIEFS: { flag: string; label: string; objective: string; ready: (v: Sto
 
 /** The oldest radio debrief that's ready and hasn't played, if any. */
 export function pendingDebrief(v: StoryView) {
-  return DEBRIEFS.find((d) => d.ready(v) && !v.has(d.flag)) ?? null;
+  const i=current(v.has);
+  if(i<1 || !ready(i,v.has)) return null;
+  const d=DEBRIEFS[i-1];
+  return {...d,label:missions[i].title,objective:'Hubungi Mara melalui radio kamp.'};
 }
 
 /**
@@ -80,7 +84,11 @@ export function pendingDebrief(v: StoryView) {
 export function campRadio(v: StoryView): { pages: StoryPage[]; flags: string[] } {
   const a = v.archetype;
   const due = pendingDebrief(v);
-  if (due) return { pages: due.pages(v), flags: [due.flag] };
+  if (due) {
+    const i=current(v.has);
+    if(!v.has(proof(i))) return {pages:[{speaker:'Leo',text:missions[i].clue}],flags:[]};
+    return { pages:[{speaker:'Mara Voss',text:missions[i].dispatch}],flags:[due.flag] };
+  }
   if (v.has('act8.debriefed')) {
     return {
       pages: [
@@ -401,6 +409,7 @@ export function journalEntries(v: StoryView): JournalEntry[] {
   const add = (flag: string, title: string, body: string) => {
     if (v.has(flag)) out.push({ title, body });
   };
+  missions.forEach((m,i)=>add(proof(i),m.title,scene(i).map(p=>p.speaker+' · '+p.text).join(' ')));
   add('briefed', 'The rule on the receipt', 'Take what the living need. Leave him alive if you can. Don\'t become the person on the other side of the lock. The Compact is a radio net between the camps that still answer. It isn\'t an army. Day 1,284, and Last Chance is running out of water.');
   add('briefed', a.name, a.journal);
   add('intel:intel.gas.note', 'The note on the pumps', 'The drone took the camp\'s water and the meal shakes northeast, to a fenced lot up the dirt spur. Neon, solar panels, a man on a megaphone. His cistern is on that lot, and the ledger of everyone who paid him is in his safe.');

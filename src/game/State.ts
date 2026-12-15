@@ -417,9 +417,9 @@ export class GameState {
 }
 
 // ---------- persistence ----------
-const SAVE_KEY = 'bunker-busters.save.v1';
+const SAVE_KEY = 'basara.hope.save.v1';
 /** A save this version can't read is copied here first, so a new game (which clears SAVE_KEY) can't destroy it. */
-const BAD_SAVE_KEY = 'bunker-busters.save.v1.unreadable';
+const BAD_SAVE_KEY = 'basara.hope.save.v1.unreadable';
 const SETTINGS_KEY = 'bunker-busters.settings.v1';
 
 /** What a write came to: stored; refused outright (a private window, blocked site data); or no room left. */

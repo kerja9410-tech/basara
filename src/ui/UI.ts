@@ -21,7 +21,7 @@ import { CircuitGame, KeypadGame } from './Circuit';
 import { HackGame, type HackOpts, type HackResult } from './Hack';
 import { Minimap, MapData, type MapMarker } from './Minimap';
 import { buildWorldMap, type WorldMapOpts, type MapViewState } from './WorldMap';
-import { mountUpdateNotice } from './Updater';
+
 import { isTouch, canFullscreen, isFullscreen, enterFullscreen } from '@/engine/device';
 import type { ArmsHud } from '@/game/combat/PlayerArms';
 import { binds, actionGlyph, actionKey, kbdGlyph, keyLabel, padName, padGlyph, type Action } from '@/engine/bindings';
@@ -139,10 +139,10 @@ export class UI implements UIBridge {
   showTitle(opts: { canContinue: boolean; day?: number; backend: string; notice?: string; onContinue: () => void; onNew: () => void; onSettings: () => void; settings?: Settings; onChange?: (s: Settings) => void }) {
     const el = h('div', '', `
       <div class="logo">
-        <span class="l1">BUNKER</span><span class="l2">BUSTERS</span>
-        <div class="glitch"><span>BUNKER\n   BUSTERS</span></div>
+        <span class="l1">BASARA</span><span class="l2" style="font-size:0.57em">THE LAST HOPE</span>
+        <div class="glitch"><span>BASARA\n   THE LAST HOPE</span></div>
       </div>
-      <div class="tagline">They locked the future. <b>The camps are still thirsty.</b></div>
+      <div class="tagline">Aether menguasai air. <b>Temukan Ibu.</b></div>
       <div class="menu interactive"></div>
       <div class="title-foot"><span>v${__APP_VERSION__} · DAY ${(opts.day ?? 1284).toLocaleString('en-US')} · ${opts.backend.toUpperCase()}<span class="offline-status">${offlineLabel()}</span></span><span class="press">STAY OUTSIDE</span></div>`);
     el.id = 'title';
@@ -175,7 +175,7 @@ export class UI implements UIBridge {
     menu.appendChild(by);
     if (opts.notice) menu.after(h('div', 'title-notice', esc(opts.notice)));
     this.root.appendChild(el);
-    void mountUpdateNotice(el, () => { this.audio.start(); this.audio.play('uiConfirm'); });
+
     // first launch: the photosensitivity notice, over the title
     if (opts.settings && opts.onChange && needsFlashNotice(opts.settings)) openFlashNotice(this.root, this.audio, opts.settings, opts.onChange);
     // first interaction starts audio
@@ -963,12 +963,12 @@ export class UI implements UIBridge {
     const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
     ov.innerHTML = `<div class="ec interactive">
       <div class="kicker">${esc(o.day)} · Last Chance Gas</div>
-      <div class="big">Every door<br>in the valley</div>
+      <div class="big">BASARA<br>The Last Hope</div>
       <div class="rule"></div>
       ${o.lines.map((l) => `<p>${esc(l)}</p>`).join('')}
       <div class="stats">${o.stats.map(([v, k]) => `<div><b>${esc(v)}</b><small>${esc(k)}</small></div>`).join('')}</div>
       <ol class="doors">${o.doors.map(([name, who], i) => `<li style="--i:${i}"><span>${roman[i] ?? i + 1}</span><b>${esc(name)}</b><small>${esc(who)}</small></li>`).join('')}</ol>
-      <div class="foot"><span>Thank you for playing.</span><button class="btn primary next">Back to the valley</button></div>
+      <div class="foot"><span>Bunker Busters · L0nE-F0x / BASARA · Adaptasi cerita</span><button class="btn primary next">Back to the valley</button></div>
     </div>`;
     this.root.appendChild(ov);
     return new Promise((resolve) => {
