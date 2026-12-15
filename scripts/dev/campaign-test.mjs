@@ -26,6 +26,19 @@ const ORIGIN = process.env.DEV_ORIGIN || `http://localhost:${process.env.BB_PORT
 
 const b = await launch();
 const p = await b.newPage({ viewport: { width: 960, height: 540 } });
+// Optional CI mode for CPU-only hosts. Physics and simulation still run.
+if(process.env.SIM_ONLY==='1'){
+  console.log('Simulation only: GPU draw calls disabled')
+  await p.addInitScript(()=>{
+    let game
+    Object.defineProperty(window,'game',{configurable:true,get:()=>game,set:g=>{
+      game=g
+      g.renderer.render=()=>{}
+      g.warmShaders=()=>0
+      g.buildEnvironment=()=>{}
+    }})
+  })
+}
 const errors = [];
 p.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 p.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/GL Driver|GPU stall|Failed to load resource/.test(t)) errors.push(t.slice(0, 240)); });
@@ -95,7 +108,7 @@ const STUBS = `(async () => {
   game.ui.endCard = async (o) => { window.__endCard = o; };
   game.ui.showIntel = (title, body, reveal, onClose) => { window.__intel.push(title); onClose?.(); };
   game.ui.camp = async () => window.__camp.shift() ?? 'closed';
-  const sub = game.ui.subtitle.bind(game.ui);
+  const sub = game.ui.__sub ??= game.ui.subtitle.bind(game.ui);
   game.ui.subtitle = (sp, tx, v) => { window.__subs.push(sp + ': ' + tx); return sub(sp, tx, v); };
   if (!game.ui.__banHook) { game.ui.__banHook = true; const ban = game.ui.banner.bind(game.ui); game.ui.banner = (a, b2, k) => { window.__banners.push(a + ' | ' + b2); return ban(a, b2, k); }; }
   // a route's skill: the run's own points first
@@ -124,8 +137,16 @@ async function reload(why) {
   await wait(300);
   const saved = await ev(`(() => { const s = JSON.parse(localStorage.getItem('basara.hope.save.v1')); return { flags: s.flags.length, pos: s.position.map((v) => +v.toFixed(1)), kb: Math.round(localStorage.getItem('basara.hope.save.v1').length / 1024) }; })()`);
   log(`reload (${why}): ${saved.flags} flags, ${saved.kb} KB, at ${saved.pos.join(', ')}`);
-  await p.goto(`${ORIGIN}/play/?webgl&continue`);
+  if(process.env.WARM_RELOAD==='1'){
+    // Exercise the real Continue path without recreating the same world and GPU context.
+    await ev(`(() => {
+      history.replaceState({},'',location.pathname+location.search.replace('&continue','')+'&continue')
+      game.toTitle()
+    })()`)
+  }else{
+  await p.goto(`${ORIGIN}/play/?webgl${process.env.SIM_ONLY==="1"?"&skip=post&latecast=boot":""}&continue`);
   await waitForGame(p, 240000);
+  }
   await until(`game.mode === 'playing' && !!game.player`, 120000);
   await wait(3000);
   await stubs();
@@ -186,7 +207,7 @@ async function revisit(bunker, owner) {
 }
 
 const BUNKER_AT = await (async () => {
-  await p.goto(`${ORIGIN}/play/?webgl`);
+  await p.goto(`${ORIGIN}/play/?webgl${process.env.SIM_ONLY==="1"?"&skip=post&latecast=boot":""}`);
   await waitForGame(p, 240000);
   await wait(2500);
   return ev(`(() => Object.fromEntries(game.bunkers.map((b) => [b.def.id, { x: b.b.origin.x, z: b.b.origin.z }])))()`);
@@ -501,7 +522,7 @@ await ev(`LZ(0, 1.2); act('zero-up')`); await wait(3400);
 await check('up the ladder', `!game.zero.playerInside`);
 await keepUp();
 await radio('act8.debriefed');
-await check('the end card, then BUNKER MASTER', `!!window.__endCard && window.__endCard.doors.length === 8 && __banners.some((x) => /BUNKER MASTER/.test(x))`);
+await check('the BASARA end card and published research', `!!window.__endCard && window.__endCard.doors.length === 8 && __banners.some((x) => /BASARA/.test(x) && game.state.has("hope.public"))`);
 await nextDay(); // (the afterwards arrive overnight)
 await wait(500);
 keep('Bunker Zero: busted, opened to the camp', `game.state.has('zero.complete') && game.state.has('zero.end.open')`);
@@ -509,6 +530,7 @@ keep('Zero\'s well: the standpipe on the forecourt', `game.interactables.find((i
 await reload('the end of the story');
 act = 'end';
 await earlier();
+await check('all eight permanent proofs survive Continue', `['radio','convoy','location','device','archive','evacuation','power','public'].every(k=>game.state.has('hope.'+k))`);
 await check('every act done in the quest log', `['act1', 'act2', 'act3', 'act4', 'act5', 'act6', 'act7', 'act8'].every((a) => game.state.has('q:' + a + ':done'))`);
 await check('the story objective is the end', `(async () => { const m = await import('/src/content/story.ts'); return /Every door/.test(m.storyObjective({ has: (f) => game.state.has(f), archetype: game.state.archetype })); })()`);
 await check('the radio after the end: Mara\'s idle line, no debrief', `(async () => { const m = await import('/src/content/story.ts'); const r = m.campRadio({ has: (f) => game.state.has(f), archetype: game.state.archetype }); return !r.flags.length && /standpipe|list/.test(r.pages[0].text); })()`);
