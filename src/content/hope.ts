@@ -18,7 +18,17 @@ export const missions:Mission[]=[
    clue:'Kotak darurat • Sakelar penerima patah. Stiker Mika berbunyi “Dengarkan dulu. Jangan beri tahu mereka di mana kita berada.”',
    options:['Sambungkan kabel RX','Nyalakan pemancar TX','Kirim posisi otomatis'],correct:0,
    scene:['Leo|Ada perban di bawah tutupnya. Dan radio Ayah… lampunya masih menyala.','Mika · Rekaman|Kalau kita terpisah, cari pusat komunikasi Aether di Apex Vault. Setiap kendaraan keamanan melapor ke sana.','Leo|Nomor mobil yang membawa Ibu ada di buku ini. Mara bisa membantuku membacanya.'],
-   dispatch:'Aku tandai Apex Vault di barat dataran garam. Cari nomor kendaraan itu di terminal pengiriman.'}
+   dispatch:'Aku tandai Apex Vault di barat dataran garam. Cari nomor kendaraan itu di terminal pengiriman.'},
+{title:'Sinyal Harapan', site:'apex',goal:'Lewati pengamanan Apex Vault dan pulihkan log kendaraan dari terminal brankas.',requires:['apex.complete'],evidence:'convoy',
+ clue:'Log keamanan • Mobil 17 membawa tahanan dari gurun ke utara. Data kendaraan masuk tersimpan di kanal A, kendaraan keluar di B. Nomor terakhir adalah nomor mobil.',
+ options:['A-17','B-17','B-71'],correct:1,
+ scene:['Aether · 08.17|Transfer 17. Lily, 43 tahun. Status saat tiba: hidup. Tujuan disembunyikan atas perintah kepala keamanan.','Leo|Ibu masih hidup. Aku dengar suaranya di ujung rekaman. Di mana mereka menyembunyikannya?','Mara Voss|Koordinat di kepala berkas itu milik pusat pengawasan. Mereka menyimpan peta rute di sana.'],
+ dispatch:'Susuri sisi utara dataran garam. Matikan kamera The Panopticon sebelum mencari arsip tahanan.'},
+ {title:'Dalam Pengawasan',site:'panopticon',goal:'Hindari kamera dan buka arsip pengawasan untuk melacak kendaraan 17.',requires:['panopticon.complete'],evidence:'location',
+ clue:'Arsip • Kendaraan 17 melewati kamera utara pukul 08.13. Perjalanan ke pintu tahanan empat menit. Pilih bingkai kedatangan.',
+ options:['08.09','08.13','08.17'],correct:2,
+ scene:['Leo|Itu syal Ibu, tersangkut di pintu belakang. Perbesar tulisan di gedungnya.','Mara Voss|Cloud Cathedral. Sayap tahanan. Pintu itu hanya menerima kredensial tingkat riset.','Leo|Di daftar peneliti ada nama Ayah. Aku akan cari perangkatnya di lab dulu.'],
+ dispatch:'Laboratorium Mika di Alignment Spire, di sebelah timur. Ambil perangkatnya sebelum menuju pusat data.'}
 ]
 export const checkpoint=(i:number)=>i===0?'debriefed':'act'+(i+1)+'.debriefed'
 export const proof=(i:number)=>'hope.'+missions[i].evidence
