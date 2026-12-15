@@ -28,7 +28,17 @@ export const missions:Mission[]=[
  clue:'Arsip • Kendaraan 17 melewati kamera utara pukul 08.13. Perjalanan ke pintu tahanan empat menit. Pilih bingkai kedatangan.',
  options:['08.09','08.13','08.17'],correct:2,
  scene:['Leo|Itu syal Ibu, tersangkut di pintu belakang. Perbesar tulisan di gedungnya.','Mara Voss|Cloud Cathedral. Sayap tahanan. Pintu itu hanya menerima kredensial tingkat riset.','Leo|Di daftar peneliti ada nama Ayah. Aku akan cari perangkatnya di lab dulu.'],
- dispatch:'Laboratorium Mika di Alignment Spire, di sebelah timur. Ambil perangkatnya sebelum menuju pusat data.'}
+ dispatch:'Laboratorium Mika di Alignment Spire, di sebelah timur. Ambil perangkatnya sebelum menuju pusat data.'},
+{title:'Rahasia Ayah',site:'spire',goal:'Periksa meja kerja Mika di Alignment Spire dan bawa inti pemurni keluar.',requires:['spire.complete','spire.core'],evidence:'device',
+ clue:'Meja kerja • Di bawah foto keluarga ada dua kabel berlabel DATA dan DAYA. Mika menulis “Akun dicabut. Selamatkan isi memori tanpa menyalakan jaringan.”',
+ options:['Pasang DAYA saja','Hubungkan kedua kabel','Format memori'],correct:0,
+ scene:['Mika · Rekaman|Satu saringan ini bisa dibuat di bengkel kamp. Mereka menyuruhku menguncinya agar tiap liter tetap bisa ditagih. Aku menolak.','Leo|Itu sebabnya mereka membunuh Ayah. Ada salinan terenkripsi di Singularity Dome. Tapi akun di perangkat ini sudah mati.','Mika · Rekaman|Jika akses ditutup, pakai jalur pemeliharaan di pusat data. Ingat urutannya, Leo. Periksa, pulihkan, baru salin.'],
+ dispatch:'Jangan buang perangkat itu. Pip akan memeriksa inti pemurni di kamp. Cari terminal pemeliharaan Singularity Dome di selatan menara.'},
+ {title:'Warisan Mika',site:'dome',goal:'Gunakan perangkat Mika di pusat data untuk memulihkan akses dan menyalin riset.',requires:['dome.complete','dome.end'],evidence:'archive',
+ clue:'Terminal pemeliharaan • Prosedur pemulihan lokal. Pemeriksaan harus dilakukan sebelum akun aktif. Data hanya dapat dibaca dengan akun aktif.',
+ options:['Pulihkan → Salin → Periksa','Periksa → Pulihkan → Salin','Periksa → Salin → Pulihkan'],correct:1,
+ scene:['Aether · Pemeliharaan|Identitas peneliti pulih. Izin akses Cloud Cathedral aktif. Salinan lokal terverifikasi.','Leo|Ada diagram instalasi air di sini. Lampu dayanya merah. Tanpa listrik, semua rancangan ini belum bisa menghasilkan setetes pun.','Leo|Kusimpan salinannya. Aku jemput Ibu dulu.'],
+ dispatch:'Kartu Mika sudah bisa membuka bagian logistik Cloud Cathedral. Ikuti jalur servis ke utara, lalu cari sayap tahanan.'}
 ]
 export const checkpoint=(i:number)=>i===0?'debriefed':'act'+(i+1)+'.debriefed'
 export const proof=(i:number)=>'hope.'+missions[i].evidence
