@@ -348,7 +348,7 @@ await wait(500);
 await ev(`go(P.noor.x, P.noor.z, O.y + 4.75)`);
 await wait(600);
 await ev(`window.__talk = ['turret', 'back', 'up', 'back', 'come', 'ok']; act('spire-noor')`);
-await wait(9000);
+await until(`game.state.has('spire.noor.ready')`,30000);
 await check('Noor: awake, her card, ready', `game.state.has('spire.noor.met') && game.state.has('spire.noor.card') && game.state.has('spire.noor.ready')`);
 await ev(`go(P.officeDoor.x, P.officeDoor.z, O.y + 9.35)`); await wait(600);
 await ev(`act('office')`); await wait(900);

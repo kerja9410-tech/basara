@@ -1,0 +1,232 @@
+Simulation only: GPU draw calls disabled
+PASS  [start] a fresh profile: the title has no Continue
+PASS  [start] the briefing is done: briefed, Act I started, the Infiltrator
+    [2.1 min] objective: "Baca catatan di pompa bensin. Periksa pompa dekat api unggun." · journal 3 entries (newest: Hollis's revolver) · marker Bab 1 · Kehilangan at -150, 134
+PASS  [start] the map's next marker points at the pump island
+PASS  [start] no debrief left waiting
+PASS  [I] read the note on the pumps
+PASS  [I] Tanner greets you at the fence
+PASS  [I] the gate picked open
+PASS  [I] the side door picked open
+    [2.2 min] reload (Act I, mid-heist): 18 flags, 2 KB, at 105.4, -4.4, -153
+PASS  [I] after the reload (Act I, mid-heist): back where it was saved
+PASS  [I] mid-heist: gate and side door still open, the vault shut
+PASS  [I] the fuse box: lasers off
+PASS  [I] the vault picked open
+PASS  [I] busted: the water, the Seed Manifest, the banner
+    [2.5 min] radio: 1 pages; first: Mara Voss: Aku tandai Apex Vault di barat dataran garam. Cari nomor kendaraan itu di termi
+PASS  [I] the camp radio plays the debrief (debriefed)
+PASS  [I] Act I ended on the ledger kept (leverage), Act I closed
+    [2.5 min] reload (after the Act I debrief): 33 flags, 3 KB, at -153.8, 1.8, 143.4
+PASS  [I] after the reload (after the Act I debrief): back where it was saved
+PASS  [I] still: the Garage: busted, gate/side/vault open
+PASS  [I] still: the Garage: its loot taken (interactables gone)
+    [2.5 min] objective: "Cari pendamping di Dry Creek. Talk to people there and do their favours." · journal 8 entries (newest: Hollis's revolver) · marker Bab 2 · Sinyal Harapan at -262, -48
+PASS  [I] act2 started (quest log)
+PASS  [I] the map's next marker points at Dry Creek
+PASS  [I] no debrief left waiting
+PASS  [II] Vesper greets you; seen:apex
+PASS  [II] the hangar picked open
+    [2.6 min] reload (Act II, mid-heist): 40 flags, 3 KB, at -376, -5, -109.6
+PASS  [II] after the reload (Act II, mid-heist): back where it was saved
+PASS  [II] mid-heist: the hangar still open
+PASS  [II] SPLICE: the airlock, cameras and lasers
+PASS  [II] the Cistern Room picked open
+PASS  [II] busted
+    [3.0 min] radio: 1 pages; first: Mara Voss: Susuri sisi utara dataran garam. Matikan kamera The Panopticon sebelum mencari 
+PASS  [II] the camp radio plays the debrief (act2.debriefed)
+    [3.0 min] reload (after the Act II debrief): 61 flags, 4 KB, at -153.8, 1.8, 143.4
+PASS  [II] after the reload (after the Act II debrief): back where it was saved
+PASS  [II] still: the Garage: busted, gate/side/vault open
+PASS  [II] still: the Garage: its loot taken (interactables gone)
+PASS  [II] still: Apex: busted, hangar/airlock/vault open
+    [3.0 min] objective: "Capai The Panopticon di utara dataran garam. Cross the salt to its north shore and follow the valley up to its head." · journal 12 entries (newest: The Panopticon) · marker Bab 3 · Dalam Pengawasan at -296, -350
+PASS  [II] act3 started (quest log)
+PASS  [II] the map's next marker points at the Panopticon
+PASS  [II] no debrief left waiting
+PASS  [III] SPLICE: enrolled, the gate open, the poles dark
+    [3.1 min] reload (Act III, mid-heist): 70 flags, 4 KB, at -296, 7, -329.6
+PASS  [III] after the reload (Act III, mid-heist): back where it was saved
+PASS  [III] mid-heist: the gate still open, the poles still dark
+PASS  [III] Ada: met, the chain, the code, ready to go
+PASS  [III] the chain cut in order: all four dark, no alarm
+PASS  [III] the tower keypad with Ada's code
+PASS  [III] the archive: broadcast
+PASS  [III] busted; the lamp out; Ada walked out
+    [3.5 min] radio: 1 pages; first: Mara Voss: Laboratorium Mika di Alignment Spire, di sebelah timur. Ambil perangkatnya sebe
+PASS  [III] the camp radio plays the debrief (act3.debriefed)
+    [3.5 min] reload (after the Act III debrief): 97 flags, 5 KB, at -153.8, 1.8, 143.4
+PASS  [III] after the reload (after the Act III debrief): back where it was saved
+PASS  [III] still: the Garage: busted, gate/side/vault open
+PASS  [III] still: the Garage: its loot taken (interactables gone)
+PASS  [III] still: Apex: busted, hangar/airlock/vault open
+PASS  [III] still: the Panopticon: busted, the lamp out, the tower open
+    [3.6 min] objective: "Capai Alignment Spire di atas terowongan. Take the highway east until it climbs into the tablelands." · journal 18 entries (newest: Prudence Ashby) · marker Bab 4 · Rahasia Ayah at 378, 4
+PASS  [III] act4 started (quest log)
+PASS  [III] the map's next marker points at the Spire
+PASS  [III] no debrief left waiting
+PASS  [IV] seen the Spire
+PASS  [IV] Fenn's badge taken
+PASS  [IV] the ethics door: answered from this run's record, it opens
+    [3.7 min] reload (Act IV, mid-heist): 107 flags, 6 KB, at 378, 22, -5.4
+PASS  [IV] after the reload (Act IV, mid-heist): back where it was saved
+PASS  [IV] mid-heist: the door still open
+PASS  [IV] Noor: awake, her card, ready
+PASS  [IV] the valve: the water goes down Benny's pipe
+PASS  [IV] busted
+    [4.2 min] radio: 1 pages; first: Mara Voss: Jangan buang perangkat itu. Pip akan memeriksa catatan inti pemurni di kamp. Ca
+PASS  [IV] the camp radio plays the debrief (act4.debriefed)
+    [4.2 min] reload (after the Act IV debrief): 130 flags, 7 KB, at -153.8, 1.8, 143.4
+PASS  [IV] after the reload (after the Act IV debrief): back where it was saved
+PASS  [IV] still: the Garage: busted, gate/side/vault open
+PASS  [IV] still: the Garage: its loot taken (interactables gone)
+PASS  [IV] still: Apex: busted, hangar/airlock/vault open
+PASS  [IV] still: the Panopticon: busted, the lamp out, the tower open
+PASS  [IV] still: the Spire: busted, the door and office open
+PASS  [IV] still: the Spire's valve: the standpipe at Dry Creek
+    [4.2 min] objective: "Capai Singularity Dome di selatan menara 5G. Past the 5G tower, Ascend's drive carries on south across the shelf to a glass dome with two steaming towers beside it." · journal 27 entries (newest: Hunter Vale's Dome) · marker Bab 5 · Warisan Mika at 150, 318
+PASS  [IV] act5 started (quest log)
+PASS  [IV] the map's next marker points at the Dome
+PASS  [IV] no debrief left waiting
+PASS  [IV] back at the busted garage: Tanner doesn't greet you again
+PASS  [IV] back at the busted apex: Vesper doesn't greet you again
+PASS  [V] seen the Dome; the profile read
+    [4.3 min] Dome patches before arrival: splice · picks so far 5
+PASS  [V] Hunter's lanyard
+PASS  [V] SPLICE patched: the gate refuses it
+PASS  [V] up the outfall culvert instead (picked)
+    [4.4 min] reload (Act V, mid-heist): 139 flags, 8 KB, at 191.3, 7, 318.3
+PASS  [V] after the reload (Act V, mid-heist): back where it was saved
+PASS  [V] mid-heist: the way in still open
+PASS  [V] the airlock by code
+PASS  [V] Gil: met, freeze, rollback, ready
+PASS  [V] the build farm unplugged
+PASS  [V] plug: the twin off, the Helpers down
+PASS  [V] busted
+    [4.7 min] radio: 1 pages; first: Mara Voss: Kartu Mika sudah bisa membuka bagian logistik Cloud Cathedral. Ikuti jalur serv
+PASS  [V] the camp radio plays the debrief (act5.debriefed)
+PASS  [V] a night at the fire: the next day
+    [4.8 min] reload (after the Act V debrief): 164 flags, 8 KB, at -153.8, 1.8, 143.4
+PASS  [V] after the reload (after the Act V debrief): back where it was saved
+PASS  [V] still: the Garage: busted, gate/side/vault open
+PASS  [V] still: the Garage: its loot taken (interactables gone)
+PASS  [V] still: Apex: busted, hangar/airlock/vault open
+PASS  [V] still: the Panopticon: busted, the lamp out, the tower open
+PASS  [V] still: the Spire: busted, the door and office open
+PASS  [V] still: the Spire's valve: the standpipe at Dry Creek
+PASS  [V] still: the Dome: busted, the twin unplugged
+PASS  [V] still: the Dome's plug: the Dry Creek well runs
+PASS  [V] still: Gil in Dry Creek
+    [4.8 min] objective: "Capai Cloud Cathedral di cekungan utara. Dropt's service road leaves the highway east of Recovery Point 7 and runs north across the basin." · journal 36 entries (newest: Hunter Vale's Dome) · marker Bab 6 · Pertemuan Kembali at 198, -252
+PASS  [V] act6 started (quest log)
+PASS  [V] the map's next marker points at the Cathedral
+PASS  [V] no debrief left waiting
+PASS  [VI] seen the Cathedral
+PASS  [VI] the dock wicket picked
+    [4.9 min] reload (Act VI, mid-heist): 170 flags, 9 KB, at 218.8, -5, -237.1
+PASS  [VI] after the reload (Act VI, mid-heist): back where it was saved
+PASS  [VI] mid-heist: the dock still open
+PASS  [VI] Lo: met, Mateo's badge, the code, she'll run it
+PASS  [VI] the Day 1 office by code
+PASS  [VI] hand: the Cathedral transferred to Lo
+PASS  [VI] busted
+    [5.1 min] radio: 3 pages; first: Mara Voss: Lily sudah aman. Air tinggal dua jeriken. Katanya kau tak perlu membalas dendam
+PASS  [VI] the camp radio plays the debrief (act6.debriefed)
+PASS  [VI] a night at the fire: the next day
+    [5.2 min] reload (after the Act VI debrief): 190 flags, 9 KB, at -153.8, 1.8, 143.4
+PASS  [VI] after the reload (after the Act VI debrief): back where it was saved
+PASS  [VI] still: the Garage: busted, gate/side/vault open
+PASS  [VI] still: the Garage: its loot taken (interactables gone)
+PASS  [VI] still: Apex: busted, hangar/airlock/vault open
+PASS  [VI] still: the Panopticon: busted, the lamp out, the tower open
+PASS  [VI] still: the Spire: busted, the door and office open
+PASS  [VI] still: the Spire's valve: the standpipe at Dry Creek
+PASS  [VI] still: the Dome: busted, the twin unplugged
+PASS  [VI] still: the Dome's plug: the Dry Creek well runs
+PASS  [VI] still: Gil in Dry Creek
+PASS  [VI] still: the Cathedral: busted, handed to Lo
+PASS  [VI] still: the Cathedral's hand: the Dropt parcel at the camp
+    [5.3 min] objective: "Capai The Chip Fortress di kaki pegunungan selatan. Lattice's road leaves the highway east of Last Chance and runs south round the west side of the mesa." · journal 42 entries (newest: Hunter Vale's Dome) · marker Bab 7 · Perjuangan Terakhir at -127, 324
+PASS  [VI] act7 started (quest log)
+PASS  [VI] the map's next marker points at the Fortress
+PASS  [VI] no debrief left waiting
+PASS  [VII] seen the Fortress
+PASS  [VII] the drawbridge down, the gate open
+    [5.4 min] reload (Act VII, mid-heist): 196 flags, 10 KB, at -130.1, 1, 288.5
+PASS  [VII] after the reload (Act VII, mid-heist): back where it was saved
+PASS  [VII] mid-heist: the bridge still down (the deck walkable)
+PASS  [VII] the keep picked
+PASS  [VII] the vault powered and open
+PASS  [VII] shut: the master key turned
+PASS  [VII] busted
+    [5.6 min] radio: 1 pages; first: Mara Voss: Kami menangkap sinyal dari bawah kamp. Hubungi aku sekali lagi untuk membuka ko
+PASS  [VII] the camp radio plays the debrief (act7.debriefed)
+    [5.6 min] radio: 4 pages; first: Mara Voss: Hollis walked out to the Cut this morning. He says the seep is running, and he 
+PASS  [VII] the camp radio plays the debrief (zero.known)
+PASS  [VII] a night at the fire: the next day
+    [5.8 min] reload (after the Act VII debrief and Mara's call): 223 flags, 11 KB, at -153.8, 1.8, 143.4
+PASS  [VII] after the reload (after the Act VII debrief and Mara's call): back where it was saved
+PASS  [VII] still: the Garage: busted, gate/side/vault open
+PASS  [VII] still: the Garage: its loot taken (interactables gone)
+PASS  [VII] still: Apex: busted, hangar/airlock/vault open
+PASS  [VII] still: the Panopticon: busted, the lamp out, the tower open
+PASS  [VII] still: the Spire: busted, the door and office open
+PASS  [VII] still: the Spire's valve: the standpipe at Dry Creek
+PASS  [VII] still: the Dome: busted, the twin unplugged
+PASS  [VII] still: the Dome's plug: the Dry Creek well runs
+PASS  [VII] still: Gil in Dry Creek
+PASS  [VII] still: the Cathedral: busted, handed to Lo
+PASS  [VII] still: the Cathedral's hand: the Dropt parcel at the camp
+PASS  [VII] still: the Fortress: busted, shut down
+PASS  [VII] still: the Fortress's shutdown: the seep at the Cut runs
+    [5.8 min] objective: "Buka palka di halaman pompa. East of the store, where Hollis parks." · journal 50 entries (newest: Hunter Vale's Dome) · marker Bab 8 · Harapan Terakhir at -142, 125
+PASS  [VII] act8 started (quest log)
+PASS  [VII] the map's next marker points at Last Chance (the manway)
+PASS  [VII] no debrief left waiting
+PASS  [VIII] the manway picked open
+PASS  [VIII] down the ladder: inside, Agnes heard
+    [5.9 min] reload (Act VIII, mid-heist (underground)): 228 flags, 11 KB, at -142.5, -24, 126.6
+PASS  [VIII] after the reload (Act VIII, mid-heist (underground)): back where it was saved
+PASS  [VIII] mid-heist: still down the well (inside, the sky dimmed)
+PASS  [VIII] the grid down, the clock gate spliced
+PASS  [VIII] Model Zero powered and open
+PASS  [VIII] open: the key broken, the well sent up
+PASS  [VIII] busted
+PASS  [VIII] up the ladder
+    [6.3 min] radio: 4 pages; first: Mara Voss: Airnya sudah sampai di sini. Aether masih berdiri, tapi sekarang setiap kamp bi
+PASS  [VIII] the camp radio plays the debrief (act8.debriefed)
+PASS  [VIII] the BASARA end card and published research
+PASS  [VIII] a night at the fire: the next day
+    [6.4 min] reload (the end of the story): 257 flags, 11 KB, at -153.8, 1.8, 143.4
+PASS  [VIII] after the reload (the end of the story): back where it was saved
+PASS  [end] still: the Garage: busted, gate/side/vault open
+PASS  [end] still: the Garage: its loot taken (interactables gone)
+PASS  [end] still: Apex: busted, hangar/airlock/vault open
+PASS  [end] still: the Panopticon: busted, the lamp out, the tower open
+PASS  [end] still: the Spire: busted, the door and office open
+PASS  [end] still: the Spire's valve: the standpipe at Dry Creek
+PASS  [end] still: the Dome: busted, the twin unplugged
+PASS  [end] still: the Dome's plug: the Dry Creek well runs
+PASS  [end] still: Gil in Dry Creek
+PASS  [end] still: the Cathedral: busted, handed to Lo
+PASS  [end] still: the Cathedral's hand: the Dropt parcel at the camp
+PASS  [end] still: the Fortress: busted, shut down
+PASS  [end] still: the Fortress's shutdown: the seep at the Cut runs
+PASS  [end] still: Bunker Zero: busted, opened to the camp
+PASS  [end] still: Zero's well: the standpipe on the forecourt
+PASS  [end] all eight permanent proofs survive Continue
+PASS  [end] every act done in the quest log
+PASS  [end] the story objective is the end
+PASS  [end] the radio after the end: Mara's idle line, no debrief
+PASS  [end] back at the busted garage: Tanner doesn't greet you again
+PASS  [end] back at the busted apex: Vesper doesn't greet you again
+PASS  [end] back at the busted panopticon: Ezra doesn't greet you again
+PASS  [end] back at the busted spire: Prudence doesn't greet you again
+PASS  [end] back at the busted dome: HUNTER doesn't greet you again
+PASS  [end] back at the busted cathedral: Orrin doesn't greet you again
+PASS  [end] back at the busted fortress: Kit doesn't greet you again
+    run: {"level":12,"kills":0,"picks":10,"caught":0,"days":4,"flags":258,"saveKB":11,"topups":[],"keptUp":[]}
+PASS  [end] no writes to released vertex data
+no page errors
+193/193 checks passed in 6.8 min
+ALL PASS
